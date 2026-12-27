@@ -72,14 +72,12 @@
   #joinBtn{height:54px;padding:0 22px;border-radius:14px;font-size:21px;font-weight:700;color:#06281a;
     background:linear-gradient(180deg,#5cffab,#17c964);box-shadow:0 5px 0 #0b7a3c}
   #joinBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #0b7a3c}
-  #trainBtn{width:100%;height:52px;border-radius:14px;font-size:21px;font-weight:700;letter-spacing:.05em;
+  #trainBtn,#settingsBtn{width:100%;height:52px;border-radius:14px;font-size:21px;font-weight:700;letter-spacing:.05em;
     color:#dbe7ff;background:linear-gradient(180deg,#3a4a6e,#26334f);box-shadow:0 5px 0 #141d30;margin-top:12px}
-  #trainBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #141d30}
+  #trainBtn{color:#eaffea;background:linear-gradient(180deg,#478a38,#2a5c20);box-shadow:0 5px 0 #12290d}
+  #trainBtn:active,#settingsBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #141d30}
+  #trainBtn:active{box-shadow:0 2px 0 #12290d}
   #menuStatus{min-height:22px;text-align:center;font-size:17px;font-weight:600;color:#ffb042;margin-top:10px}
-  .how{display:flex;gap:8px;margin-top:14px}
-  .how div{flex:1;background:rgba(255,255,255,.06);border-radius:12px;padding:9px 6px;text-align:center;
-    font-size:14.5px;font-weight:600;line-height:1.25;color:#c9d8f2}
-  .how b{display:block;font-size:21px;margin-bottom:2px}
   .ver{text-align:right;font-size:13px;color:rgba(255,255,255,.55);margin-top:10px;font-weight:600}
   .durRow{display:flex;gap:9px}
   .durBtn{flex:1;height:50px;border-radius:12px;font-size:21px;font-weight:700;letter-spacing:.04em;
@@ -134,22 +132,27 @@
     font-family:"Black Ops One",sans-serif;font-size:clamp(26px,7vw,42px);color:#ff6b6b;
     text-shadow:0 3px 14px #000}
   #respawnMsg small{display:block;font-family:"Barlow Condensed",sans-serif;font-size:20px;color:#fff;font-weight:700}
-  .stick{position:absolute;width:118px;height:118px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);
-    background:rgba(10,15,26,.3);transform:translate(-50%,-50%)}
-  .stick .knob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;
+  /* controles FIXOS (V14): paradinhos onde estao, nao pulam
+     pra onde o dedo toca nem aparecem no canto de cima.
+     bottom tem valor simples antes do calc: se o aparelho
+     nao entender o calc com max/env, vale o simples e o
+     controle continua embaixo, nunca la em cima. */
+  .stick{position:absolute;top:auto;width:118px;height:118px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);
+    background:rgba(10,15,26,.3);transform:translate(-50%,50%);font-size:13px;touch-action:none;opacity:.8}
+  .stick .knob{position:absolute;left:50%;top:50%;width:44%;height:44%;border-radius:50%;
     background:rgba(255,255,255,.5);border:2px solid rgba(255,255,255,.75);transform:translate(-50%,-50%)}
-  .stick .tag{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:13px;font-weight:700;
+  .stick .tag{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:1em;font-weight:700;
     letter-spacing:.12em;color:rgba(255,255,255,.75);white-space:nowrap;text-shadow:0 1px 3px #000}
-  #stickL{left:96px;bottom:calc(114px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #stickR{right:96px;bottom:calc(114px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:auto;
+  #stickL{left:96px;bottom:110px;bottom:calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #stickR{right:96px;left:auto;bottom:110px;bottom:calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translate(50%,50%);border-color:rgba(255,92,92,.55)}
   #stickR .knob{background:rgba(255,92,92,.55)}
-  #grenBtn{position:absolute;right:22px;width:62px;height:62px;border-radius:50%;font-size:27px;color:#fff;
-    bottom:calc(214px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  #grenBtn{position:absolute;top:auto;right:22px;width:62px;height:62px;border-radius:50%;font-size:27px;color:#fff;
+    bottom:214px;bottom:calc(214px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));touch-action:none;
     background:rgba(10,15,26,.55);border:2px solid rgba(255,255,255,.4)}
   #grenBtn small{position:absolute;right:-2px;top:-4px;background:#ff9f1c;color:#1c1206;border-radius:10px;
     font-size:14px;font-weight:700;padding:0 6px}
-  #rotateHint{position:absolute;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  #rotateHint{position:absolute;bottom:8px;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     left:50%;transform:translateX(-50%);font-size:15px;font-weight:700;color:rgba(255,255,255,.85);
     text-shadow:0 1px 4px #000;white-space:nowrap}
 
@@ -227,6 +230,42 @@
     box-shadow:0 10px 30px rgba(46,255,150,.55)}
   #roulResult{min-height:34px;font-family:"Black Ops One",sans-serif;font-size:clamp(20px,5vw,27px);
     color:#5cffab;margin-top:14px}
+  /* ---------- personalizar controles (igual A Invasao) ---------- */
+  #hud.editing{background:rgba(6,10,18,.45);pointer-events:auto}
+  #hud.editing #statusBox,#hud.editing #timerBox,#hud.editing #topRight,
+  #hud.editing #feed,#hud.editing #toast,#hud.editing #respawnMsg,
+  #hud.editing #rotateHint{display:none!important}
+  #hud.editing .stick,#hud.editing #grenBtn{pointer-events:auto;opacity:1!important;
+    outline:2.5px dashed rgba(255,210,63,.9);outline-offset:3px;cursor:grab;touch-action:none}
+  #hud.editing .selCtrl{outline:3px solid #2eff96!important;
+    box-shadow:0 0 0 5px rgba(46,255,150,.35);z-index:9}
+  #ctrlEditor{position:fixed;left:50%;transform:translateX(-50%);
+    top:calc(10px + env(safe-area-inset-top,0px));z-index:45;width:min(520px,96vw);
+    background:rgba(13,18,32,.94);border:2px solid rgba(255,176,66,.6);border-radius:16px;
+    padding:12px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.7);text-align:center}
+  #ctrlEditorToggle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    min-height:44px;padding:2px 4px;background:none;color:#ffd23f;cursor:pointer;
+    font-family:"Black Ops One",sans-serif;font-size:min(20px,5.4vw);letter-spacing:.03em;white-space:nowrap}
+  #ctrlEditorArrow{display:inline-flex;align-items:center;justify-content:center;flex:none;
+    width:34px;height:34px;border-radius:50%;font-family:"Barlow Condensed",sans-serif;
+    font-size:19px;font-weight:700;color:#1c1206;
+    background:linear-gradient(180deg,#ffd23f,#ff9f1c);box-shadow:0 3px 0 #b3541e}
+  #ctrlEditorToggle:active #ctrlEditorArrow{transform:translateY(2px);box-shadow:0 1px 0 #b3541e}
+  /* recolhido: so uma linha com a seta, pra nao atrapalhar */
+  #ctrlEditor.collapsed{padding:5px 10px}
+  #ctrlEditor.collapsed #ctrlEditorBody{display:none}
+  #ctrlEditor p{margin:5px 0 8px;font-size:15.5px;color:#c9d8f2;font-weight:600;line-height:1.35}
+  #ctrlSelName{font-weight:700;color:#5cffab;font-size:18px;min-height:22px}
+  #ctrlEditor .sizeLbl{display:flex;justify-content:space-between;font-weight:700;
+    letter-spacing:.08em;font-size:14px;color:#9fb4d8;margin:6px 0 2px}
+  #ctrlSizeRange{width:100%;height:34px;accent-color:#ffb042;margin:0}
+  #ctrlEditor .rowBtns{display:flex;gap:9px;margin-top:8px}
+  #ctrlEditor .rowBtns button{flex:1;height:50px;border-radius:12px;font-size:19px;font-weight:700}
+  #btnCtrlSave{color:#1c1206;background:linear-gradient(180deg,#ffd23f,#ff9f1c);box-shadow:0 4px 0 #b3541e}
+  #btnCtrlSave:active{transform:translateY(2px);box-shadow:0 2px 0 #b3541e}
+  .ctrlGhost{color:#dbe7ff;background:#26334f}
+  #settingsStatus{min-height:22px;text-align:center;font-size:17px;font-weight:600;color:#5cffab;margin-top:10px}
+  .setHint{text-align:center;color:#9fb4d8;font-weight:600;font-size:15.5px;line-height:1.35;margin-top:10px}
   @media (max-width:620px){
     #statusBox{min-width:132px;padding:5px 9px}
     #timerBox{top:calc(102px + env(safe-area-inset-top,0px));padding:3px 12px}
@@ -267,6 +306,7 @@
     <button id="scopeBtn" title="Mira da arma — toque pra mudar o zoom">🔭 1x</button>
     <button id="codeChip" class="chip hidden" title="Copiar código da sala"><span id="connDot"></span><span id="codeTxt">-----</span>📋</button>
     <button class="iconBtn" id="scoreBtn" title="Placar">🏆</button>
+    <button class="iconBtn" id="settingsHudBtn" title="Configurações">⚙️</button>
     <button class="iconBtn" id="soundBtn" title="Som">🔊</button>
     <button class="iconBtn" id="fsBtn" title="Tela cheia">⛶</button>
     <button class="iconBtn" id="exitBtn" title="Sair">✕</button>
@@ -295,20 +335,16 @@
       <button class="durBtn sel" data-dur="300">5 MIN</button>
       <button class="durBtn" data-dur="600">10 MIN</button>
     </div>
-    <div class="durHint">Vale pra sala que você criar e pro treino — quem entrar joga nesse tempo</div>
+    <div class="durHint">Vale pra sala que você criar e pro modo zumbi — quem entrar joga nesse tempo</div>
     <button class="big" id="createBtn">➕ CRIAR SALA</button>
     <div class="joinrow">
       <input id="codeIn" maxlength="5" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters">
       <button id="joinBtn">ENTRAR</button>
     </div>
-    <button id="trainBtn">🤖 TREINAR COM ROBÔS</button>
+    <button id="trainBtn">🧟 MODO ZUMBI</button>
+    <button id="settingsBtn">⚙️ CONFIGURAÇÕES</button>
     <div id="menuStatus"></div>
-    <div class="how">
-      <div><b>🕹️</b>Esquerdo: andar e voar de jetpack</div>
-      <div><b>🎯</b>Direito: mirar e atirar • botão 🔭 ajusta a mira da arma</div>
-      <div><b>🎰</b>Roleta sorteia 1 de 8 mapas a cada partida</div>
-    </div>
-    <div class="ver">Jetpack War • Versão V11.beta</div>
+    <div class="ver">Jetpack War • Versão V16.beta</div>
   </div>
 </div>
 
@@ -318,6 +354,33 @@
     <div id="roulSub">SORTEANDO O MAPA DA PARTIDA…</div>
     <div id="roulStrip"></div>
     <div id="roulResult"></div>
+  </div>
+</div>
+
+<div id="settings" class="overlay hidden">
+  <div class="card">
+    <h2>⚙️ CONFIGURAÇÕES</h2>
+    <div class="sub2">Do seu jeito, igual no A Invasão</div>
+    <button class="big" id="ctrlEditBtn" style="margin-top:0">🎮 PERSONALIZAR CONTROLES</button>
+    <div class="setHint">Arrasta os analógicos e o botão de granada pra onde quiser e muda o tamanho de cada um. Onde botar, eles ficam fixos e paradinhos — não se movem sozinhos nem aparecem no canto de cima da tela.</div>
+    <button class="ghostBtn" id="settingsSoundBtn">🔊 SOM: LIGADO</button>
+    <div id="settingsStatus"></div>
+    <button class="ghostBtn" id="settingsClose">← VOLTAR</button>
+  </div>
+</div>
+
+<div id="ctrlEditor" class="hidden">
+  <button id="ctrlEditorToggle" type="button" aria-expanded="true" aria-controls="ctrlEditorBody" title="Toque pra recolher ou abrir o painel"><span>🎮 PERSONALIZAR CONTROLES</span><span id="ctrlEditorArrow" aria-hidden="true">▲</span></button>
+  <div id="ctrlEditorBody">
+  <p>Arraste cada controle pra onde quiser — onde botar, ele fica fixo e paradinho ali.<br>Toque num controle pra mudar o tamanho dele.<br>Toque no título 👆 pra recolher o painel e ver o jogo.</p>
+  <div id="ctrlSelName">Toque num controle 👇</div>
+  <label class="sizeLbl" for="ctrlSizeRange"><span>📏 TAMANHO DO CONTROLE</span><span id="ctrlSizeText">100%</span></label>
+  <input type="range" id="ctrlSizeRange" min="50" max="180" step="5" value="100" aria-label="Tamanho do controle selecionado">
+  <div class="rowBtns">
+    <button id="btnCtrlSave">💾 SALVAR</button>
+    <button class="ctrlGhost" id="btnCtrlDefault">PADRÃO</button>
+    <button class="ctrlGhost" id="btnCtrlCancel">CANCELAR</button>
+  </div>
   </div>
 </div>
 
@@ -378,7 +441,36 @@
   });
 })();
 /* ============================================================
-   JETPACK WAR — 8 jogadores, todos contra todos (V11.beta)
+   JETPACK WAR — 8 jogadores, todos contra todos (V16.beta)
+   V16: MODO ZUMBI no lugar dos robôs — pra ser diferente
+   de todos. São 7 zumbis de jetpack voando atrás de você:
+   eles NÃO pegam arma nem item, só voam mesmo e, se
+   chegarem perto, batem em você (pancada com empurrão).
+   Zumbi verde de braço esticado, chama verde no jetpack,
+   gemido quando chega perto. No fundo do menu os zumbis
+   também voam e se batem. Online continua igual.
+   V15: painel PERSONALIZAR CONTROLES recolhível — clicar
+   nele recolhe pra só uma linha com uma seta (▼), pra não
+   atrapalhar a tela, e clicar na seta volta ao tamanho
+   normal. SALVAR/PADRÃO/CANCELAR e o tamanho não recolhem.
+   E os 4 cartões de informação do rodapé do menu saíram.
+   V14: controles FIXOS e paradinhos — os analógicos não
+   pulam mais pra onde o dedo toca nem aparecem lá em cima
+   no canto da tela; ficam embaixo, um de cada lado, e só
+   a bolinha de dentro se mexe. E tem ⚙️ CONFIGURAÇÕES no
+   menu (e a engrenagem no jogo) com PERSONALIZAR
+   CONTROLES igual ao A Invasão: arrasta os dois
+   analógicos e o botão de granada pra onde quiser, muda
+   o tamanho de cada um, salva (fica salvo no aparelho),
+   volta pro padrão ou cancela.
+   V13: correção do agachar — agachar NÃO desce mais da
+   plataforma. Quando ele agacha, fica onde está, parado
+   no mesmo lugar, sem atravessar e sem descer a
+   plataforma. Agachar é só agachar, não é descer. (A
+   V12 tinha botado descer agachando; foi removido.)
+   Pra descer de uma plataforma, é andando até a beirada
+   ou voando. Vale no analógico e na tecla S / seta pra
+   baixo, e pros robôs também.
    V11: capa do menu reforçada — a capa aprovada aparece
    maior no menu, com nova tentativa de carregar se falhar
    (e o título JETPACK WAR aparece no lugar se a imagem não
@@ -447,6 +539,7 @@ function resize(){
   cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
   cv.style.width=VW+'px';cv.style.height=VH+'px';
   document.getElementById('rotateHint').classList.toggle('hidden',!(VW<VH&&mode==='game'));
+  if(typeof ctrlLayout!=='undefined'&&ctrlLayout&&!editingControls)applyCtrlLayout(ctrlLayout);
 }
 addEventListener('resize',resize);
 
@@ -756,7 +849,8 @@ var WEAPONS={
   katana:{scope:1,name:'Katana',icon:'🗡️',dmg:55,rate:380,speed:0,spread:0,ammo:Infinity,len:52,thick:5,col:'#dfe9f5',kick:0,snd:11,melee:108}
 };
 var COLORS=['#e74c3c','#3498db','#2ecc71','#f1c40f','#9b59b6','#e67e22','#1abc9c','#ecf0f1'];
-var BOT_NAMES=['Rafa','Bia','Léo','Max','Nina','Pedro','Gabi'];
+var ZOMBIE_NAMES=['Zumbi','Zumbi Podre','Zumbi Verde','Zumbi Bravo','Zumbi Velho','Zumbi Louco','Zumbi Faminto'];
+var ZOMBIE_COLORS=['#5da24a','#7a9a3d','#4e7a52','#8a9a5b','#6b8f71','#557755','#94a65a'];
 
 /* ---------------- estado ---------------- */
 var mode='menu'; /* menu | joining | game */
@@ -793,11 +887,11 @@ function cycleScope(){
 var hitmarkUntil=0,hurtDir=null,hurtUntil=0;
 
 function makePlayer(id,name,color,isBot,isMe){
-  return {id:id,name:name,color:color,isBot:!!isBot,isMe:!!isMe,
+  return {id:id,name:name,color:color,isBot:!!isBot,isMe:!!isMe,isZombie:false,lungeUntil:0,
     x:1300,y:700,vx:0,vy:0,tx:1300,ty:700,aim:0,face:1,hp:100,shield:0,weapon:'pistol',ammo:Infinity,slashUntil:0,slashDir:1,
     grenades:3,kills:0,deaths:0,dead:false,respawnAt:0,fuel:100,jetting:false,crouch:false,
-    grounded:false,walk:0,fireCd:0,invulnUntil:0,dropUntil:0,flashUntil:0,lastSeen:0,ja:0,
-    ai:{target:null,think:0,strafe:1,strafeT:0,burst:0,pause:0,err:.09,seek:null}};
+    grounded:false,walk:0,fireCd:0,invulnUntil:0,flashUntil:0,lastSeen:0,ja:0,
+    ai:{target:null,strafe:1,atkCd:0,groanAt:0,unstickUntil:0,phase:Math.random()*6.28}};
 }
 var me=makePlayer('p'+randStr(8),'Jogador',COLORS[1],false,true);
 me.dead=true;
@@ -832,11 +926,13 @@ function pickSpawn(){
 }
 function resetEntity(p,spawn){
   var s=spawn||pickSpawn();
-  p.x=s.x;p.y=s.y;p.tx=s.x;p.ty=s.y;p.vx=0;p.vy=0;p.hp=100;p.shield=0;p.dead=false;
+  p.x=s.x;p.y=s.y;p.tx=s.x;p.ty=s.y;p.vx=0;p.vy=0;p.hp=p.isZombie?80:100;p.shield=0;p.dead=false;p.lungeUntil=0;
   p.crouch=false;p._hh=31;p._jetHeld=false;p.grounded=false;p.jetting=false;
   /* nasce sempre fora de qualquer bloco (nunca preso dentro do chão) */
   for(var guard=0;guard<60&&rectHitsSolid(p.x,p.y,16,31);guard++)p.y-=12;
-  p.weapon='pistol';p.ammo=Infinity;p.grenades=3;p.fuel=100;
+  if(p.isZombie){p.weapon='none';p.ammo=0;p.grenades=0;} /* zumbi não pega arma */
+  else{p.weapon='pistol';p.ammo=Infinity;p.grenades=3;}
+  p.fuel=100;
   if(p.isMe){scopeLevel=1;scopeAnim=1;} /* todo mundo começa de pistola, mira 1x */
   p.invulnUntil=Date.now()+1500;p.fireCd=0;
   burst(p.x,p.y,'#5cffab',14,180);
@@ -896,6 +992,9 @@ function sndPickup(){tone(660,.09,.12,'square');setTimeout(function(){tone(990,.
 function sndHit(){tone(1400,.05,.07,'square');}
 function sndHurt(){tone(180,.12,.14,'sawtooth',-80);}
 function sndDie(){tone(420,.4,.16,'sawtooth',-330);noiseHit(.3,600,.14);}
+function sndGroan(vol){tone(rand(85,125),.42,vol,'sawtooth',-38);tone(rand(58,78),.5,vol*.7,'triangle',-20);}
+function sndZombieHit(){noiseHit(.16,380,.22);tone(110,.2,.18,'sawtooth',-55);}
+function sndZombieDie(vol){tone(190,.45,vol,'sawtooth',-140);noiseHit(.3,500,vol*.8);}
 
 /* ---------------- partículas / textos ---------------- */
 function burst(x,y,col,n,spd,life,size){
@@ -938,7 +1037,9 @@ var GRAV=1550,RUN=305;
    - passos pequenos (substeps), sem atravessar nem enterrar no chão;
    - colisão separada por eixo usando a posição anterior, então o
      chão nunca vira "parede" que trava ou joga o personagem pra longe;
-   - agachar/levantar mantém os pés no mesmo lugar;
+   - agachar/levantar mantém os pés no mesmo lugar:
+     agachar é só agachar, nunca desce nem atravessa
+     a plataforma (V13);
    - se algo empurrar o personagem pra dentro de um bloco, ele é
      empurrado pra fora pelo lado mais perto, sem zerar o jetpack;
    - degrau pequeno sobe sozinho e o jetpack dá um impulso ao sair. */
@@ -954,8 +1055,12 @@ function physics(p,input,dt){
 }
 function physicsStep(p,input,dt){
   var now=Date.now();
-  /* agachar sem afundar: os pés ficam onde estavam */
   var prevHh=p._hh||31;
+  /* AGACHAR É SÓ AGACHAR (V13): empurrar pra baixo nunca
+     desce nem atravessa a plataforma — ele fica onde
+     está, parado no mesmo lugar, em cima dela. Pra
+     descer, só andando até a beirada ou voando. */
+  /* agachar sem afundar: os pés ficam onde estavam */
   var wantCrouch=!!input.crouch&&p.grounded;
   if(!wantCrouch&&prevHh<31&&rectHitsSolid(p.x,p.y+(prevHh-31),16,31))
     wantCrouch=true; /* sem espaço pra levantar embaixo de algo */
@@ -966,18 +1071,21 @@ function physicsStep(p,input,dt){
     p._hh=hh;
   }
   var hw=16;
-  var maxSpd=p.crouch?150:RUN;
-  if(input.jet&&!p.grounded)maxSpd=Math.min(maxSpd,235); /* voando, mais devagar */
+  var maxSpd=p.isZombie?RUN*.96:RUN;
+  if(input.jet&&!p.grounded)maxSpd=p.isZombie?262:Math.min(maxSpd,235); /* zumbi voa um pouquinho mais rápido pra alcançar */
   var accel=p.grounded?3000:2000;
-  if(input.mx!==0){
-    if(Math.abs(p.vx)<=maxSpd||Math.sign(p.vx)!==Math.sign(input.mx)){
-      p.vx=clamp(p.vx+input.mx*accel*dt,-maxSpd,maxSpd);
+  /* agachado ele fica parado onde está: não anda de lado
+     enquanto segura pra baixo (V13) */
+  var moveMx=p.crouch?0:input.mx;
+  if(moveMx!==0){
+    if(Math.abs(p.vx)<=maxSpd||Math.sign(p.vx)!==Math.sign(moveMx)){
+      p.vx=clamp(p.vx+moveMx*accel*dt,-maxSpd,maxSpd);
     }else{
       /* empurrão de explosão: perde força aos poucos, sem acelerar mais */
       p.vx=Math.sign(p.vx)*Math.max(maxSpd,Math.abs(p.vx)-2600*dt);
     }
   }else{
-    var fr=(p.grounded?2600:260)*dt;
+    var fr=(p.crouch?5200:(p.grounded?2600:260))*dt;
     if(Math.abs(p.vx)<=fr)p.vx=0;else p.vx-=Math.sign(p.vx)*fr;
   }
   p.vy+=GRAV*mapGrav()*dt; /* na lua mapGrav é 0: flutua */
@@ -987,14 +1095,14 @@ function physicsStep(p,input,dt){
     if(p.grounded&&!p._jetHeld)p.vy=Math.min(p.vy,-210); /* impulso de saída, suave */
     p.vy-=2650*dt;
     if(p.vy<-300)p.vy=-300; /* subida bem mais lenta e controlada */
-    if(fuelInfinite())p.fuel=100; /* lua: o jetpack não acaba */
+    if(fuelInfinite()||p.isZombie)p.fuel=100; /* lua e zumbi: o jetpack não acaba */
     /* nitro bem mais demorado pra acabar (V10): tanque cheio
        dura ~9 segundos de voo direto, pra voar bastante */
     else p.fuel=Math.max(0,p.fuel-11*dt);
     p.jetting=true;p.lastJet=now;
     if(Math.random()<.45){
       particles.push({x:p.x-p.face*13+rand(-3,3),y:p.y+16,vx:-p.vx*.15+rand(-25,25),vy:rand(190,300),
-        life:rand(.14,.3),t:0,col:Math.random()<.5?'#ffb042':'#ffd23f',size:rand(3,6),grav:0});
+        life:rand(.14,.3),t:0,col:p.isZombie?(Math.random()<.5?'#7dff5e':'#2eff96'):(Math.random()<.5?'#ffb042':'#ffd23f'),size:rand(3,6),grav:0});
       if(particles.length>340)particles.shift();
     }
   }else if(now-(p.lastJet||0)>300){
@@ -1006,7 +1114,6 @@ function physicsStep(p,input,dt){
   if(mapGrav()===0&&!wantJet&&!input.crouch&&!p.grounded)
     p.vy*=Math.pow(.4,dt); /* flutuando: a deriva para aos poucos */
   p.vy=clamp(p.vy,-380,980);
-  if(input.drop&&p.grounded)p.dropUntil=now+280;
 
   var wasGrounded=p.grounded;
   /* ---- eixo X: só paredes de verdade (o chão não conta) ---- */
@@ -1038,7 +1145,7 @@ function physicsStep(p,input,dt){
   for(var j=0;j<SOLIDS.length;j++){var r=SOLIDS[j];
     if(p.x+hw<=r.x||p.x-hw>=r.x+r.w)continue;
     if(r.k==='p'){
-      if(p.vy>=0&&now>p.dropUntil&&prevBottom<=r.y+18&&p.y+hh>=r.y&&p.y<r.y+hh){
+      if(p.vy>=0&&prevBottom<=r.y+18&&p.y+hh>=r.y&&p.y<r.y+hh){
         p.y=r.y-hh;p.vy=0;p.grounded=true;
       }
       continue;
@@ -1062,7 +1169,6 @@ function physicsStep(p,input,dt){
     var feet=p.y+hh,best=null;
     for(var g=0;g<SOLIDS.length;g++){var gs=SOLIDS[g];
       if(p.x+hw<=gs.x||p.x-hw>=gs.x+gs.w)continue;
-      if(gs.k==='p'&&now<=p.dropUntil)continue;
       if(gs.y>=feet-2&&gs.y<=feet+16&&(best===null||gs.y<best))best=gs.y;
     }
     if(best!==null){p.y=best-hh;p.vy=0;p.grounded=true;}
@@ -1205,7 +1311,8 @@ function hurtEntity(p,amount,killerId,killerName,weaponName,fromX,fromY){
     sndDie();if(navigator.vibrate)navigator.vibrate([60,40,90]);
     $('respawnMsg').classList.remove('hidden');
     $('respawnSub').textContent=selfKill?'você se explodiu! voltando em 3…':
-      ((killerName||'Alguém')+' te pegou com '+weaponName+' • voltando em 3…');
+      (weaponName==='pancada'?(killerName||'Um zumbi')+' te bateu até cair! voltando em 3…':
+      (killerName||'Alguém')+' te pegou com '+weaponName+' • voltando em 3…');
     if(online){
       sendReliable({t:'k',killer:killerId,victim:me.id,w:weaponName,kn:killerName,vn:me.name});
       sendStateNow();
@@ -1213,6 +1320,8 @@ function hurtEntity(p,amount,killerId,killerName,weaponName,fromX,fromY){
       var k=findPlayer(killerId);if(k)k.kills++;
     }
   }else if(p.isBot){
+    if(p.isZombie){burst(p.x,p.y,'#7dff5e',22,300,.7,6);
+      if(mode==='game')sndZombieDie(clamp(.2-Math.sqrt(dist2(p.x,p.y,cam.x,cam.y))/5200,.02,.2));}
     if(!selfKill){var kk=findPlayer(killerId);if(kk)kk.kills++;}
     if(mode!=='menu')addFeed(killerName,p.name,weaponName,selfKill);
   }
@@ -1322,91 +1431,77 @@ function checkPickups(p){
   }
 }
 
-/* ---------------- robôs ---------------- */
-function botThink(p,dt){
+/* ---------------- modo zumbi ----------------
+   No lugar dos robôs: zumbi não pega arma nem item, só
+   voa de jetpack atrás de você e bate se chegar perto. */
+function zombieThink(p,dt){
   var ai=p.ai,now=Date.now();
-  ai.think-=dt;
-  var others=allPlayers().filter(function(q){return q!==p&&!q.dead;});
-  if(ai.think<=0){
-    ai.think=rand(.14,.3);
-    var best=null,bd=1e12;
-    others.forEach(function(q){
-      var d=dist2(p.x,p.y,q.x,q.y);
-      if(d<bd){bd=d;best=q;}
+  var input={mx:0,jet:false,crouch:false};
+  /* alvo: no jogo é você; no fundo do menu, outro zumbi */
+  var t=null;
+  if(mode==='game'){if(!me.dead&&!ended)t=me;}
+  else{
+    var bd=1e12;
+    bots.forEach(function(q){
+      if(q!==p&&!q.dead){var dd=dist2(p.x,p.y,q.x,q.y);if(dd<bd){bd=dd;t=q;}}
     });
-    ai.target=best;
-    ai.seek=null;
-    if(p.hp<42||p.shield<40){
-      PICKUPS.forEach(function(pk){
-        if((pk.type==='hp'||pk.type==='shield')&&now>=pk.until&&
-           dist2(p.x,p.y,pk.x,pk.y)<950*950)ai.seek=pk;
-      });
-    }
-    if(!ai.seek&&p.weapon==='pistol'&&Math.random()<.75){
-      var bw=null,bwd=1150*1150;
-      PICKUPS.forEach(function(pk){
-        if(pk.type!=='hp'&&pk.type!=='shield'&&now>=pk.until){
-          var d=dist2(p.x,p.y,pk.x,pk.y);
-          if(d<bwd){bwd=d;bw=pk;}
-        }});
-      ai.seek=bw;
-    }
-    if(Math.random()<.3)ai.strafe*=-1;
   }
-  var input={mx:0,jet:false,crouch:false,drop:false};
-  var goal=ai.seek||ai.target;
-  if(goal){
-    var gx=goal.x,gy=goal.y;
-    var dx=gx-p.x,dy=gy-p.y,adx=Math.abs(dx);
-    var want=ai.seek?26:({shotgun:215,flame:185,sniper:600,laser:520,minigun:360,gl:460,rocket:480,cannon:520,katana:42}[p.weapon]||390);
-    if(adx>want+40)input.mx=Math.sign(dx);
-    else if(adx<want-70&&!ai.seek)input.mx=-Math.sign(dx);
-    else input.mx=ai.strafe*.55;
-    if(dy<-95)input.jet=true;
-    else if(dy<-30&&adx<240&&Math.random()<.7)input.jet=true;
-    if(dy>150&&p.grounded&&Math.random()<.5)input.drop=true;
-    if(mapGrav()===0&&dy>90)input.crouch=true; /* na lua, desce flutuando */
-    /* preso numa parede? voa por cima */
-    if(Math.abs(p.vx)<22&&input.mx!==0&&p.grounded&&Math.random()<.8)input.jet=true;
-    if(input.mx!==0&&p.fuel>18&&
-       (pointInSolid(p.x+input.mx*34,p.y+12,false)||pointInSolid(p.x+input.mx*34,p.y-16,false)))
-      input.jet=true;
-    /* não saiu do lugar? muda de lado e voa */
-    ai.stuckT=(ai.stuckT||0)+dt;
-    if(ai.stuckT>1.1){
-      if(ai.lastX!=null&&Math.abs(p.x-ai.lastX)<14&&Math.abs(p.y-ai.lastY)<14&&goal){
-        ai.strafe*=-1;input.jet=p.fuel>10;
-      }
-      ai.lastX=p.x;ai.lastY=p.y;ai.stuckT=0;
-    }
-    if(p.fuel<12)input.jet=false;
+  ai.target=t;
+  if(!t){ /* sem alvo: flutua esperando você voltar */
+    input.mx=Math.sin(now/1100+ai.phase)*.45;
+    input.jet=p.vy>60;
+    p.aim=input.mx<0?Math.PI:0;
+    return input;
   }
-  var t=ai.target;
-  if(t&&!t.dead){
-    var lead=clamp(Math.sqrt(dist2(p.x,p.y,t.x,t.y))/900,0,.45);
-    var tx=t.x+t.vx*lead*.7,ty=t.y-6+t.vy*lead*.4;
-    var wantAim=Math.atan2(ty-(p.y-6),tx-p.x);
-    var diff=((wantAim-p.aim+Math.PI*3)%(Math.PI*2))-Math.PI;
-    p.aim+=clamp(diff,-7*dt,7*dt);
-    ai.burst-=dt;ai.pause-=dt;
-    if(ai.burst<=0&&ai.pause<=0){ai.burst=rand(.45,1.15);ai.pause=rand(.35,.95);}
-    var d=Math.sqrt(dist2(p.x,p.y,t.x,t.y));
-    var maxRange=p.weapon==='flame'?300:(p.weapon==='shotgun'?560:(p.weapon==='katana'?128:1250));
-    if(ai.burst>0&&d<maxRange&&Math.abs(diff)<.16&&losClear(p.x,p.y-6,t.x,t.y-6)){
-      p.aim=wantAim+rand(-ai.err,ai.err);
-      tryFire(p);
-      if(p.grenades>0&&d>300&&d<620&&Math.random()<.004)throwGrenade(p);
+  var dx=t.x-p.x,dy=t.y-p.y,adx=Math.abs(dx),d=Math.sqrt(dx*dx+dy*dy);
+  p.aim=Math.atan2(dy,dx);
+  if(adx>26)input.mx=Math.sign(dx)*clamp(adx/130,.45,1);
+  if(dy<-36)input.jet=true; /* alvo acima: sobe voando */
+  else if(!p.grounded&&dy<26)input.jet=p.vy>-60; /* mantém o voo na altura do alvo */
+  if(!p.grounded&&dy>120)input.crouch=true; /* alvo bem abaixo: desce rápido */
+  if(p.grounded&&dy>140&&adx<80)input.mx=ai.strafe; /* alvo embaixo: anda até a beirada */
+  /* parede na frente: voa por cima */
+  if(input.mx!==0&&(pointInSolid(p.x+Math.sign(input.mx)*36,p.y+10,false)||
+     pointInSolid(p.x+Math.sign(input.mx)*36,p.y-18,false)))input.jet=true;
+  /* não gruda um zumbi no outro */
+  bots.forEach(function(q){
+    if(q===p||q.dead)return;
+    var sx=p.x-q.x,sy=p.y-q.y,sd=sx*sx+sy*sy;
+    if(sd>1&&sd<56*56){input.mx+=clamp(sx/56,-1,1)*.7;if(sy<-8)input.jet=true;}
+  });
+  input.mx=clamp(input.mx,-1,1);
+  /* preso no cenário? muda de lado e voa */
+  ai.stuckT=(ai.stuckT||0)+dt;
+  if(ai.stuckT>1.1){
+    if(ai.lastX!=null&&Math.abs(p.x-ai.lastX)<14&&Math.abs(p.y-ai.lastY)<14&&d>120){
+      ai.strafe*=-1;ai.unstickUntil=now+650;
     }
-  }else{
-    p.aim=lerp(p.aim,input.mx<0?Math.PI:0,dt*4);
+    ai.lastX=p.x;ai.lastY=p.y;ai.stuckT=0;
+  }
+  if(now<ai.unstickUntil){input.mx=ai.strafe;input.jet=true;input.crouch=false;}
+  /* chegou perto: bate! */
+  if(d<70&&now>=ai.atkCd&&now>=t.invulnUntil&&!ended){
+    ai.atkCd=now+820;
+    p.lungeUntil=now+240;
+    p.vx+=Math.cos(p.aim)*190;p.vy+=Math.sin(p.aim)*120-40;
+    t.vx+=Math.cos(p.aim)*300;t.vy-=170; /* empurrão da pancada */
+    burst(t.x,t.y-8,'#7dff5e',10,220,.4,4.5);
+    if(t.isMe)sndZombieHit();
+    hurtEntity(t,12,p.id,p.name,'pancada',p.x,p.y);
+  }
+  /* gemido de vez em quando quando tá perto de você */
+  if(t.isMe&&d<560&&now>ai.groanAt){
+    ai.groanAt=now+rand(2600,6200);
+    sndGroan(clamp(.16-d/5200,.03,.16));
   }
   return input;
 }
-function makeBots(n){
+function makeZombies(n){
   bots=[];
   for(var i=0;i<n;i++){
-    var b=makePlayer('bot'+i,BOT_NAMES[i%BOT_NAMES.length],COLORS[(i+2)%COLORS.length],true,false);
-    b.ai.err=rand(.055,.115);
+    var b=makePlayer('zumbi'+i,ZOMBIE_NAMES[i%ZOMBIE_NAMES.length],
+      ZOMBIE_COLORS[i%ZOMBIE_COLORS.length],true,false);
+    b.isZombie=true;
     resetEntity(b,SPAWNS[i%SPAWNS.length]);
     b.invulnUntil=0;
     bots.push(b);
@@ -1822,7 +1917,7 @@ function addFeed(killer,victim,weapon,selfKill){
   var feed=$('feed'),div=document.createElement('div');
   if(!killer)div.textContent=victim;
   else if(selfKill)div.textContent='💥 '+victim+' se explodiu';
-  else div.textContent='🔫 '+killer+' ▸ '+victim+(weapon?' ('+weapon+')':'');
+  else div.textContent=(weapon==='pancada'?'🧟 ':'🔫 ')+killer+' ▸ '+victim+(weapon?' ('+weapon+')':'');
   feed.appendChild(div);
   while(feed.children.length>5)feed.removeChild(feed.firstChild);
   setTimeout(function(){if(div.parentNode)div.parentNode.removeChild(div);},4200);
@@ -1983,46 +2078,60 @@ function refreshHUD(){
     (online&&!matchStarted&&!ended?' • esperando…':'');
 }
 
-/* ---------------- controles ---------------- */
+/* ---------------- controles FIXOS (V14) ----------------
+   Os analogicos ficam paradinhos onde estao (padrao ou
+   onde o jogador botou nas configuracoes): eles NAO pulam
+   pra onde o dedo toca e NAO aparecem no canto de cima.
+   So a bolinha de dentro se mexe. Toque longe dos dois
+   controles nao faz nada. */
 var keys={},mouse={x:0,y:0,down:false,seen:false};
 var stickL={id:null,ox:0,oy:0,dx:0,dy:0},stickR={id:null,ox:0,oy:0,dx:0,dy:0};
+var editingControls=false,settingsOpen=false;
 function stickEl(which){return $(which==='L'?'stickL':'stickR');}
 function placeStick(which,active){
   var st=which==='L'?stickL:stickR,el=stickEl(which);
-  if(active){
-    el.style.left=st.ox+'px';el.style.top=st.oy+'px';
-    el.style.right='auto';el.style.bottom='auto';
-    el.style.transform='translate(-50%,-50%)';
-  }else{
-    el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';el.style.transform='';
-  }
+  var sc=ctrlScale(which==='L'?'stickL':'stickR');
   var knob=el.querySelector('.knob');
-  knob.style.transform='translate(calc(-50% + '+st.dx+'px),calc(-50% + '+st.dy+'px))';
-  el.style.opacity=active?1:.75;
+  knob.style.transform='translate(calc(-50% + '+(st.dx*sc)+'px),calc(-50% + '+(st.dy*sc)+'px))';
+  el.style.opacity=active?1:.8;
 }
-function stickMove(st,x,y){
-  var dx=x-st.ox,dy=y-st.oy,d=Math.hypot(dx,dy),max=52;
+function clearSticks(){
+  stickL.id=null;stickL.dx=stickL.dy=0;placeStick('L',false);
+  stickR.id=null;stickR.dx=stickR.dy=0;placeStick('R',false);
+}
+function stickMove(st,x,y,sc){
+  var dx=(x-st.ox)/(sc||1),dy=(y-st.oy)/(sc||1),d=Math.hypot(dx,dy),max=52;
   if(d>max){dx=dx/d*max;dy=dy/d*max;}
   st.dx=dx;st.dy=dy;
 }
 cv.addEventListener('pointerdown',function(e){
   initAudio();
-  if(mode!=='game')return;
+  if(mode!=='game'||editingControls||settingsOpen)return;
   if(e.pointerType==='mouse'){
     mouse.down=true;mouse.x=e.clientX;mouse.y=e.clientY;mouse.seen=true;return;
   }
-  var which=e.clientX<VW/2?'L':'R';
-  var st=which==='L'?stickL:stickR;
-  if(st.id!==null)return;
-  st.id=e.pointerId;st.ox=e.clientX;st.oy=e.clientY;st.dx=0;st.dy=0;
-  placeStick(which,true);
+  /* pega o controle fixo mais perto do dedo; longe dos
+     dois, nao acontece nada (controle nao pula pra cima) */
+  var best=null,bestD=1e9;
+  [['L',stickL,'stickL'],['R',stickR,'stickR']].forEach(function(it){
+    if(it[1].id!==null)return;
+    var r=$(it[2]).getBoundingClientRect();
+    var cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var d=Math.hypot(e.clientX-cx,e.clientY-cy);
+    var reach=Math.max(165,r.width*1.45);
+    if(d<=reach&&d<bestD){bestD=d;best={which:it[0],st:it[1],cx:cx,cy:cy,id:it[2]};}
+  });
+  if(!best)return;
+  best.st.id=e.pointerId;best.st.ox=best.cx;best.st.oy=best.cy;
+  stickMove(best.st,e.clientX,e.clientY,ctrlScale(best.id));
+  placeStick(best.which,true);
   try{cv.setPointerCapture(e.pointerId);}catch(err){}
   e.preventDefault();
 });
 cv.addEventListener('pointermove',function(e){
   if(e.pointerType==='mouse'){mouse.x=e.clientX;mouse.y=e.clientY;mouse.seen=true;return;}
-  if(stickL.id===e.pointerId){stickMove(stickL,e.clientX,e.clientY);placeStick('L',true);}
-  if(stickR.id===e.pointerId){stickMove(stickR,e.clientX,e.clientY);placeStick('R',true);}
+  if(stickL.id===e.pointerId){stickMove(stickL,e.clientX,e.clientY,ctrlScale('stickL'));placeStick('L',true);}
+  if(stickR.id===e.pointerId){stickMove(stickR,e.clientX,e.clientY,ctrlScale('stickR'));placeStick('R',true);}
 });
 function stickEnd(e){
   if(e.pointerType==='mouse'){mouse.down=false;return;}
@@ -2047,19 +2156,188 @@ addEventListener('keyup',function(e){
   if(e.code==='Tab')showScore(false);
 });
 function myInput(){
-  var input={mx:0,jet:false,crouch:false,drop:false};
+  var input={mx:0,jet:false,crouch:false};
   if(stickL.id!==null){
     input.mx=clamp(stickL.dx/44,-1,1);
     if(Math.abs(input.mx)<.16)input.mx=0;
     input.jet=stickL.dy<-14;
-    input.crouch=stickL.dy>38;
-    input.drop=stickL.dy>44;
+    /* pra baixo é só agachar: ele fica onde está, parado,
+       sem descer nem atravessar a plataforma (V13). */
+    input.crouch=stickL.dy>30;
   }
   if(keys.KeyA||keys.ArrowLeft)input.mx=-1;
   if(keys.KeyD||keys.ArrowRight)input.mx=1;
   if(keys.KeyW||keys.ArrowUp||keys.Space)input.jet=true;
-  if(keys.KeyS||keys.ArrowDown){input.crouch=true;input.drop=true;}
+  if(keys.KeyS||keys.ArrowDown)input.crouch=true;
   return input;
+}
+/* 🎮 PERSONALIZAR CONTROLES igual ao A Invasão: arrasta cada
+   controle pra onde quiser, muda o tamanho de cada um e
+   salva — onde botar, fica fixo e paradinho ali. */
+var CTRL_DEFS={
+  stickL:{name:'🕹️ ANDAR • VOAR (esquerdo)',w:118,h:118,font:13},
+  stickR:{name:'🎯 MIRAR • ATIRAR (direito)',w:118,h:118,font:13},
+  grenBtn:{name:'💣 GRANADA',w:62,h:62,font:27}
+};
+var ctrlLayout=null,ctrlSel=null,ctrlScales={},ctrlDrag=null,settingsFrom='menu';
+function ctrlScale(id){return ctrlScales[id]||1;}
+function applyCtrlSize(id){
+  var el=$(id),d=CTRL_DEFS[id],sc=ctrlScale(id);
+  el.style.width=Math.round(d.w*sc)+'px';
+  el.style.height=Math.round(d.h*sc)+'px';
+  if(d.font)el.style.fontSize=Math.max(8,Math.round(d.font*sc))+'px';
+}
+function applyCtrlLayout(layout){ /* posicao fixa, paradinha onde foi salva */
+  Object.keys(CTRL_DEFS).forEach(function(id){
+    var e=layout&&layout[id];if(!e)return;
+    var el=$(id),d=CTRL_DEFS[id];
+    ctrlScales[id]=e.s||1;
+    applyCtrlSize(id);
+    el.style.transform='none';el.style.right='auto';el.style.bottom='auto';
+    el.style.left=clamp(e.x*innerWidth,0,Math.max(0,innerWidth-d.w*ctrlScale(id)))+'px';
+    el.style.top=clamp(e.y*innerHeight,0,Math.max(0,innerHeight-d.h*ctrlScale(id)))+'px';
+  });
+  placeStick('L',stickL.id!==null);placeStick('R',stickR.id!==null);
+}
+function clearCtrlStyles(){
+  Object.keys(CTRL_DEFS).forEach(function(id){
+    var el=$(id);
+    el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';
+    el.style.width='';el.style.height='';el.style.fontSize='';el.style.transform='';
+    ctrlScales[id]=1;
+  });
+  placeStick('L',false);placeStick('R',false);
+}
+function loadCtrlLayout(){
+  try{ctrlLayout=JSON.parse(localStorage.getItem('jetpack-war-controles-v1')||'null');}catch(e){ctrlLayout=null;}
+  if(ctrlLayout)applyCtrlLayout(ctrlLayout);
+}
+function selectCtrl(id){
+  ctrlSel=id;
+  Object.keys(CTRL_DEFS).forEach(function(k){$(k).classList.toggle('selCtrl',k===id);});
+  $('ctrlSelName').textContent=CTRL_DEFS[id].name;
+  var pct=Math.round(ctrlScale(id)*100);
+  $('ctrlSizeRange').value=pct;
+  $('ctrlSizeText').textContent=pct+'%';
+}
+function setCtrlEditorCollapsed(collapsed){
+  $('ctrlEditor').classList.toggle('collapsed',collapsed);
+  $('ctrlEditorToggle').setAttribute('aria-expanded',collapsed?'false':'true');
+  $('ctrlEditorArrow').textContent=collapsed?'▼':'▲';
+}
+function openCtrlEditor(){
+  editingControls=true;settingsOpen=false;
+  setCtrlEditorCollapsed(false);
+  clearSticks();
+  $('settings').classList.add('hidden');
+  $('menu').classList.add('hidden');
+  $('hud').classList.remove('hidden');
+  $('hud').classList.add('editing');
+  Object.keys(CTRL_DEFS).forEach(function(id){
+    if(ctrlScales[id]===undefined)ctrlScales[id]=(ctrlLayout&&ctrlLayout[id]&&ctrlLayout[id].s)||1;
+  });
+  if(ctrlLayout)applyCtrlLayout(ctrlLayout);
+  $('ctrlEditor').classList.remove('hidden');
+  selectCtrl('stickR');
+}
+function closeCtrlEditor(){
+  editingControls=false;ctrlDrag=null;
+  $('ctrlEditor').classList.add('hidden');
+  $('hud').classList.remove('editing');
+  Object.keys(CTRL_DEFS).forEach(function(k){$(k).classList.remove('selCtrl');});
+  if(mode!=='game')$('hud').classList.add('hidden');
+  openSettings(settingsFrom);
+}
+function setupCtrlEditor(){
+  /* clicar no painel recolhe pra so uma linha com a seta;
+     clicar na linha/seta volta ao tamanho normal. Os botoes
+     SALVAR/PADRAO/CANCELAR e o tamanho nao recolhem. */
+  $('ctrlEditor').addEventListener('click',function(e){
+    if(e.target.closest('.rowBtns button,#ctrlSizeRange,.sizeLbl'))return;
+    setCtrlEditorCollapsed(!$('ctrlEditor').classList.contains('collapsed'));
+  });
+  Object.keys(CTRL_DEFS).forEach(function(id){
+    var el=$(id);
+    el.addEventListener('pointerdown',function(e){
+      if(!editingControls)return;
+      e.preventDefault();e.stopPropagation();
+      selectCtrl(id);
+      var r=el.getBoundingClientRect();
+      el.style.transform='none';el.style.right='auto';el.style.bottom='auto';
+      el.style.left=r.left+'px';el.style.top=r.top+'px';
+      ctrlDrag={id:id,dx:e.clientX-r.left,dy:e.clientY-r.top};
+      try{el.setPointerCapture(e.pointerId);}catch(err){}
+    });
+    el.addEventListener('pointermove',function(e){
+      if(!editingControls||!ctrlDrag||ctrlDrag.id!==id)return;
+      e.preventDefault();
+      el.style.left=clamp(e.clientX-ctrlDrag.dx,0,Math.max(0,innerWidth-el.offsetWidth))+'px';
+      el.style.top=clamp(e.clientY-ctrlDrag.dy,0,Math.max(0,innerHeight-el.offsetHeight))+'px';
+    });
+    function endDrag(){if(ctrlDrag&&ctrlDrag.id===id)ctrlDrag=null;}
+    el.addEventListener('pointerup',endDrag);
+    el.addEventListener('pointercancel',endDrag);
+  });
+  $('ctrlSizeRange').addEventListener('input',function(){
+    if(!ctrlSel)return;
+    var pct=parseInt(this.value,10);
+    $('ctrlSizeText').textContent=pct+'%';
+    var el=$(ctrlSel),r=el.getBoundingClientRect();
+    var cx=r.left+r.width/2,cy=r.top+r.height/2;
+    ctrlScales[ctrlSel]=pct/100;
+    applyCtrlSize(ctrlSel);
+    el.style.transform='none';el.style.right='auto';el.style.bottom='auto';
+    el.style.left=clamp(cx-el.offsetWidth/2,0,Math.max(0,innerWidth-el.offsetWidth))+'px';
+    el.style.top=clamp(cy-el.offsetHeight/2,0,Math.max(0,innerHeight-el.offsetHeight))+'px';
+    if(ctrlSel==='stickL')placeStick('L',false);
+    if(ctrlSel==='stickR')placeStick('R',false);
+  });
+  $('btnCtrlSave').addEventListener('click',function(){
+    initAudio();tone(880,.12,.1,'triangle');
+    var allDefault=Object.keys(CTRL_DEFS).every(function(id){return $(id).style.left==='';});
+    if(allDefault){
+      ctrlLayout=null;
+      try{localStorage.removeItem('jetpack-war-controles-v1');}catch(e){}
+    }else{
+      ctrlLayout={};
+      Object.keys(CTRL_DEFS).forEach(function(id){
+        var r=$(id).getBoundingClientRect();
+        ctrlLayout[id]={x:r.left/innerWidth,y:r.top/innerHeight,s:ctrlScale(id)};
+      });
+      try{localStorage.setItem('jetpack-war-controles-v1',JSON.stringify(ctrlLayout));}catch(e){}
+    }
+    closeCtrlEditor();
+    $('settingsStatus').textContent='💾 Controles salvos! Fixos e paradinhos onde você botou 🎮';
+  });
+  $('btnCtrlDefault').addEventListener('click',function(){
+    initAudio();tone(520,.09,.07,'sine');
+    clearCtrlStyles();
+    if(ctrlSel)selectCtrl(ctrlSel);
+  });
+  $('btnCtrlCancel').addEventListener('click',function(){
+    initAudio();tone(440,.09,.07,'sine');
+    if(ctrlLayout)applyCtrlLayout(ctrlLayout);else clearCtrlStyles();
+    closeCtrlEditor();
+  });
+  loadCtrlLayout(); /* 💾 posicao salva ja entra paradinha */
+}
+/* ⚙️ configuracoes */
+function paintSoundBtn(){
+  $('soundBtn').textContent=muted?'🔇':'🔊';
+  $('settingsSoundBtn').textContent=muted?'🔇 SOM: DESLIGADO':'🔊 SOM: LIGADO';
+}
+function openSettings(from){
+  settingsFrom=from||settingsFrom;
+  settingsOpen=true;
+  clearSticks();
+  paintSoundBtn();
+  $('settings').classList.remove('hidden');
+}
+function closeSettings(){
+  settingsOpen=false;
+  $('settings').classList.add('hidden');
+  $('settingsStatus').textContent='';
+  if(mode!=='game')$('menu').classList.remove('hidden');
 }
 function updateAimAndFire(){
   if(me.dead||ended)return;
@@ -2099,6 +2377,8 @@ function startGame(mapIdx){
   $('ended').classList.add('hidden');
   $('respawnMsg').classList.add('hidden');
   $('hud').classList.remove('hidden');
+  clearSticks();
+  if(ctrlLayout)applyCtrlLayout(ctrlLayout); /* controles fixos onde foram salvos */
   $('codeChip').classList.toggle('hidden',!online);
   $('codeTxt').textContent=roomCode||'-----';
   feedMuteUntil=Date.now()+2500;
@@ -2110,11 +2390,12 @@ function startGame(mapIdx){
     },2650);
   }else{
     setTimeout(function(){
-      if(mode==='game')toast('🤖 Treino: você contra 7 robôs. Boa sorte!',3000);
+      if(mode==='game')toast('🧟 Modo Zumbi: 7 zumbis voando atrás de você! Não deixa eles chegarem perto!',3400);
     },2650);
   }
 }
 function exitToMenu(){
+  clearSticks();
   if(online)sendEnv({t:'l'});
   online=false;roomCode='';
   stopChannels();
@@ -2128,7 +2409,7 @@ function exitToMenu(){
   $('menu').classList.remove('hidden');
   $('menuStatus').textContent='';
   me.dead=true;
-  makeBots(5);
+  makeZombies(5);
   resize();
 }
 function genCode(){
@@ -2186,24 +2467,24 @@ function joinRoom(){
     }
   },200);
 }
-function startTraining(){
+function startZombieMode(){
   initAudio();readIdentity();
   online=false;roomCode='';peers.clear();
   stopChannels();
   me.ja=Date.now();
-  makeBots(7);
+  makeZombies(7);
   startGame();
 }
 function showScore(show){
   if(show){
     $('scoreTable').replaceChildren(rankTable());
-    $('scoreSub').textContent=online?('Sala '+roomCode+' • '+playerCount()+'/8 jogadores'):'Treino com robôs';
+    $('scoreSub').textContent=online?('Sala '+roomCode+' • '+playerCount()+'/8 jogadores'):'🧟 Modo Zumbi — você contra 7 zumbis';
     $('score').classList.remove('hidden');
   }else $('score').classList.add('hidden');
 }
 function toggleSound(){
   muted=!muted;
-  $('soundBtn').textContent=muted?'🔇':'🔊';
+  paintSoundBtn();
   if(jetGain)jetGain.gain.value=0;
 }
 
@@ -2227,9 +2508,15 @@ document.querySelectorAll('.durBtn').forEach(function(b){
   };
 });
 paintDur();
+$('settingsBtn').onclick=function(){initAudio();openSettings('menu');};
+$('settingsHudBtn').onclick=function(){initAudio();openSettings('game');};
+$('settingsClose').onclick=function(){initAudio();closeSettings();};
+$('settingsSoundBtn').onclick=function(){initAudio();toggleSound();};
+$('ctrlEditBtn').onclick=function(){initAudio();openCtrlEditor();};
+setupCtrlEditor();
 $('createBtn').onclick=createRoom;
 $('joinBtn').onclick=joinRoom;
-$('trainBtn').onclick=startTraining;
+$('trainBtn').onclick=startZombieMode;
 $('codeIn').addEventListener('keydown',function(e){if(e.key==='Enter')joinRoom();});
 $('nameIn').addEventListener('keydown',function(e){if(e.key==='Enter')createRoom();});
 $('joinCancel').onclick=function(){clearInterval(joinTimer);exitToMenu();};
@@ -2243,6 +2530,7 @@ $('scopeBtn').addEventListener('pointerdown',function(e){
   e.preventDefault();initAudio();cycleScope();
 });
 $('grenBtn').addEventListener('pointerdown',function(e){
+  if(editingControls||settingsOpen)return; /* no editor, arrasta — nao joga granada */
   e.preventDefault();initAudio();throwGrenade(me);
 });
 $('codeChip').onclick=function(){
@@ -3444,8 +3732,141 @@ function drawPickup(pk,now){
   roundRect(x-tw/2-8,y-52,tw+16,20,9);ctx.stroke();
   ctx.fillStyle='#fff';ctx.fillText(label,x,y-37.5);
 }
+/* nome + vida (soldado e zumbi) */
+function drawNameHp(p,hh){
+  ctx.font='700 16px "Barlow Condensed",sans-serif';ctx.textAlign='center';
+  var label=p.isMe?'':((p.isZombie?'🧟 ':'')+p.name);
+  if(label){
+    var tw2=ctx.measureText(label).width;
+    ctx.fillStyle='rgba(10,15,26,.66)';
+    roundRect(p.x-tw2/2-13,p.y-hh-42,tw2+26,20,9);ctx.fill();
+    ctx.fillStyle=p.color;
+    ctx.beginPath();ctx.arc(p.x-tw2/2-5.5,p.y-hh-32,4.2,0,7);ctx.fill();
+    ctx.fillStyle='#fff';ctx.fillText(label,p.x+4,p.y-hh-27.5);
+  }
+  var bw=48,bx=p.x-bw/2,by=p.y-hh-(label?18:14);
+  ctx.fillStyle='rgba(10,15,26,.66)';roundRect(bx-2,by-2,bw+4,9.5,4.5);ctx.fill();
+  ctx.fillStyle=p.hp>50?'#2eff96':(p.hp>25?'#ffd23f':'#ff5a5a');
+  if(p.hp>0){roundRect(bx,by,bw*clamp(p.hp,0,100)/100,5.5,3);ctx.fill();}
+  ctx.fillStyle='rgba(255,255,255,.35)';
+  for(var seg=1;seg<4;seg++)ctx.fillRect(bx+bw*seg/4-.7,by,1.4,5.5);
+  if(p.shield>0){ /* barrinha azul do escudo acima da vida */
+    ctx.fillStyle='rgba(10,15,26,.66)';roundRect(bx-2,by-9,bw+4,8,4);ctx.fill();
+    ctx.fillStyle='#39d5f2';
+    roundRect(bx,by-7.4,bw*clamp(p.shield,0,100)/100,4.6,2.4);ctx.fill();
+  }
+}
+/* zumbi de jetpack: verde, braço esticado pra frente,
+   sem arma nenhuma — só voa e bate de perto */
+function drawZombie(p,now){
+  var hh=31,flash=now<p.flashUntil,ph=p.ai.phase;
+  var skin=flash?'#ffffff':'#8fbf6a',skinD=flash?'#ffe9e9':'#6f9a4e';
+  var shirt=flash?'#ffffff':p.color;
+  ctx.fillStyle='rgba(0,0,0,.3)';
+  ctx.beginPath();ctx.ellipse(p.x,p.y+hh+5,21,5.5,0,0,7);ctx.fill();
+  ctx.save();ctx.translate(p.x,p.y+(p.grounded?0:Math.sin(now/240+ph)*2.4));
+  if(now<p.invulnUntil){
+    ctx.strokeStyle='rgba(92,255,171,.8)';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(0,0,45+Math.sin(now/120)*3,0,7);ctx.stroke();
+    ctx.fillStyle='rgba(92,255,171,.1)';ctx.fill();
+  }
+  var lunge=now<p.lungeUntil?Math.sin((1-(p.lungeUntil-now)/240)*Math.PI):0;
+  ctx.rotate(p.face*(.07+lunge*.17));
+  /* jetpack enferrujado, chama verde */
+  var jx=-p.face*19;
+  [-6.5,6.5].forEach(function(off){
+    var jg=ctx.createLinearGradient(jx+off-6,0,jx+off+6,0);
+    jg.addColorStop(0,'#6a7a5a');jg.addColorStop(.5,'#4c5a42');jg.addColorStop(1,'#333d2c');
+    ctx.fillStyle=jg;roundRect(jx+off-6,-26,12,36,6);ctx.fill();
+    ctx.fillStyle='#8a5a33';ctx.fillRect(jx+off-6,-26,12,6);
+    ctx.fillStyle='rgba(125,255,94,.5)';ctx.fillRect(jx+off-4,-16,3,18);
+  });
+  ctx.fillStyle='#232b1e';
+  ctx.beginPath();ctx.moveTo(jx-9,10);ctx.lineTo(jx+9,10);
+  ctx.lineTo(jx+5,17);ctx.lineTo(jx-5,17);ctx.closePath();ctx.fill();
+  if(p.jetting){
+    var fl=rand(26,46);
+    var fg=ctx.createLinearGradient(0,14,0,14+fl);
+    fg.addColorStop(0,'rgba(234,255,210,.98)');
+    fg.addColorStop(.4,'rgba(125,255,94,.92)');
+    fg.addColorStop(1,'rgba(30,160,60,0)');
+    ctx.fillStyle=fg;
+    ctx.beginPath();
+    ctx.moveTo(jx-8,14);ctx.lineTo(jx+8,14);
+    ctx.lineTo(jx+rand(-3.5,3.5),14+fl);ctx.closePath();ctx.fill();
+  }
+  /* pernas rasgadas, penduradas voando */
+  var swing=p.grounded?Math.sin(p.walk)*13:Math.sin(now/310+ph)*8;
+  var lift=p.grounded?Math.max(0,Math.cos(p.walk))*5:4;
+  ctx.lineCap='round';
+  [[-4.5,swing,lift],[5.5,-swing,6-lift]].forEach(function(leg){
+    ctx.strokeStyle=flash?'#fff':'#4a4238';ctx.lineWidth=10.5;
+    ctx.beginPath();ctx.moveTo(leg[0],7);
+    ctx.lineTo(leg[0]+leg[1]*.55,19-leg[2]*.4);
+    ctx.lineTo(leg[0]+leg[1],hh-4-leg[2]);ctx.stroke();
+    ctx.fillStyle=skinD; /* joelho rasgado */
+    ctx.beginPath();ctx.arc(leg[0]+leg[1]*.55,19-leg[2]*.4,4.2,0,7);ctx.fill();
+    ctx.fillStyle='#2c2620';
+    roundRect(leg[0]+leg[1]-4.5,hh-7-leg[2],14.5,6.5,2.5);ctx.fill();
+  });
+  /* tronco: camisa rasgada */
+  var tg=ctx.createLinearGradient(-15,-23,15,-23);
+  tg.addColorStop(0,shirt);tg.addColorStop(1,flash?'#ffe9e9':shirt);
+  ctx.fillStyle=tg;roundRect(-14.5,-23,29,35,9);ctx.fill();
+  ctx.save();roundRect(-14.5,-23,29,35,9);ctx.clip();
+  ctx.fillStyle='rgba(0,0,0,.32)';ctx.fillRect(4,-23,11,35);
+  ctx.fillStyle=skin; /* rasgo mostrando a pele verde */
+  ctx.beginPath();ctx.moveTo(-9,-6);ctx.lineTo(1,-11);ctx.lineTo(-2,3);ctx.lineTo(-10,1);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(60,40,20,.55)';
+  ctx.beginPath();ctx.ellipse(7,5,5,7,.4,0,7);ctx.fill();
+  ctx.restore();
+  ctx.fillStyle='#33291c';ctx.fillRect(-13,5,26,6);
+  /* cabeça verde inclinada, olho brilhando, boca aberta */
+  var hy=-35,hx=p.face*3;
+  ctx.save();ctx.translate(hx,hy);ctx.rotate(p.face*.16);
+  ctx.fillStyle=skin;
+  ctx.beginPath();ctx.arc(0,0,12.4,0,7);ctx.fill();
+  ctx.fillStyle=skinD;
+  ctx.beginPath();ctx.arc(p.face*7,6,3.4,0,7);ctx.fill();
+  ctx.strokeStyle=flash?'#fff':'#2e4023';ctx.lineWidth=3;ctx.lineCap='round';
+  [[-8,-9,-13,-15],[-2,-11,-4,-18],[4,-11,6,-18],[9,-8,14,-13]].forEach(function(h){
+    ctx.beginPath();ctx.moveTo(h[0],h[1]);ctx.lineTo(h[2],h[3]);ctx.stroke();
+  });
+  ctx.fillStyle='rgba(255,60,60,.4)';
+  ctx.beginPath();ctx.arc(p.face*7.6,0,5.4,0,7);ctx.fill();
+  ctx.fillStyle='#ff3b3b';
+  ctx.beginPath();ctx.arc(p.face*7.6,0,2.6,0,7);ctx.fill();
+  ctx.fillStyle='#fff';
+  ctx.beginPath();ctx.arc(p.face*8.3,-.8,.9,0,7);ctx.fill();
+  ctx.fillStyle='#3d1420';
+  ctx.beginPath();ctx.ellipse(p.face*7.4,7.6,4.6,3.6+lunge*1.6,0,0,7);ctx.fill();
+  ctx.fillStyle='#e8e3c8';
+  ctx.fillRect(p.face*7.4-3.4,4.6,2.2,3);ctx.fillRect(p.face*7.4+.8,4.6,2.2,2.4);
+  ctx.strokeStyle='rgba(60,90,40,.9)';ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.moveTo(-p.face*6,-4);ctx.lineTo(-p.face*2,2);ctx.stroke();
+  ctx.restore();
+  /* braços esticados pro alvo, garra aberta */
+  var reach=34+lunge*12;
+  ctx.save();ctx.translate(p.face*7,-13);ctx.rotate(p.aim+lunge*.35);
+  [[-6.5,skinD],[6.5,skin]].forEach(function(arm){
+    ctx.strokeStyle=shirt;ctx.lineWidth=10;
+    ctx.beginPath();ctx.moveTo(-4,arm[0]);ctx.lineTo(10,arm[0]);ctx.stroke();
+    ctx.strokeStyle=arm[1];ctx.lineWidth=8;
+    ctx.beginPath();ctx.moveTo(8,arm[0]);
+    ctx.lineTo(reach,arm[0]+Math.sin(now/200+ph+arm[0])*2.4);ctx.stroke();
+    ctx.lineWidth=2.6;
+    [-.5,0,.5].forEach(function(a){
+      ctx.beginPath();ctx.moveTo(reach,arm[0]);
+      ctx.lineTo(reach+8,arm[0]+a*11);ctx.stroke();
+    });
+  });
+  ctx.restore();
+  ctx.restore();
+  drawNameHp(p,hh);
+}
 function drawSoldier(p,now){
   if(p.dead)return;
+  if(p.isZombie){drawZombie(p,now);return;}
   var crouch=p.crouch,hh=crouch?22:31;
   var flash=now<p.flashUntil;
   var col=flash?'#ffffff':p.color;
@@ -3606,28 +4027,7 @@ function drawSoldier(p,now){
   ctx.beginPath();ctx.arc(Math.min(34,12+w.len*.52),5.6,4.4,0,7);ctx.fill();
   ctx.restore();
   ctx.restore();
-  /* nome + vida */
-  ctx.font='700 16px "Barlow Condensed",sans-serif';ctx.textAlign='center';
-  var label=p.isMe?'':p.name;
-  if(label){
-    var tw2=ctx.measureText(label).width;
-    ctx.fillStyle='rgba(10,15,26,.66)';
-    roundRect(p.x-tw2/2-13,p.y-hh-42,tw2+26,20,9);ctx.fill();
-    ctx.fillStyle=p.color;
-    ctx.beginPath();ctx.arc(p.x-tw2/2-5.5,p.y-hh-32,4.2,0,7);ctx.fill();
-    ctx.fillStyle='#fff';ctx.fillText(label,p.x+4,p.y-hh-27.5);
-  }
-  var bw=48,bx=p.x-bw/2,by=p.y-hh-(label?18:14);
-  ctx.fillStyle='rgba(10,15,26,.66)';roundRect(bx-2,by-2,bw+4,9.5,4.5);ctx.fill();
-  ctx.fillStyle=p.hp>50?'#2eff96':(p.hp>25?'#ffd23f':'#ff5a5a');
-  if(p.hp>0){roundRect(bx,by,bw*clamp(p.hp,0,100)/100,5.5,3);ctx.fill();}
-  ctx.fillStyle='rgba(255,255,255,.35)';
-  for(var seg=1;seg<4;seg++)ctx.fillRect(bx+bw*seg/4-.7,by,1.4,5.5);
-  if(p.shield>0){ /* barrinha azul do escudo acima da vida */
-    ctx.fillStyle='rgba(10,15,26,.66)';roundRect(bx-2,by-9,bw+4,8,4);ctx.fill();
-    ctx.fillStyle='#39d5f2';
-    roundRect(bx,by-7.4,bw*clamp(p.shield,0,100)/100,4.6,2.4);ctx.fill();
-  }
+  drawNameHp(p,hh);
 }
 function roundRect(x,y,w,h,r){
   r=Math.min(r,w/2,h/2);
@@ -3893,8 +4293,7 @@ function frame(nowMs){
     cam.y=WORLD.h/2+Math.sin(menuPan*.07)*(WORLD.h/2-420);
     bots.forEach(function(b){
       if(b.dead){if(now>=b.respawnAt)resetEntity(b);return;}
-      var input=botThink(b,dt);
-      physics(b,input,dt);checkPickups(b);
+      physics(b,zombieThink(b,dt),dt); /* zumbi não pega arma nem item */
     });
     updateBullets(dt);
   }else if(mode==='game'){
@@ -3915,12 +4314,11 @@ function frame(nowMs){
       physics(me,myInput(),dt);
       checkPickups(me);
     }
-    /* robôs (treino) */
+    /* zumbis (modo zumbi) */
     bots.forEach(function(b){
       if(frozen)return;
       if(b.dead){if(now>=b.respawnAt&&!ended)resetEntity(b);return;}
-      var input=botThink(b,dt);
-      physics(b,input,dt);checkPickups(b);
+      physics(b,zombieThink(b,dt),dt); /* zumbi não pega arma nem item */
     });
     /* jogadores online: interpola e expira */
     peers.forEach(function(p,id){
@@ -3994,7 +4392,7 @@ function frame(nowMs){
 applyMap(pickRandomMap(false)); /* menu já mostra um dos 8 mapas */
 cam.x=WORLD.w/2;cam.y=WORLD.h/2;
 resize();
-makeBots(5);
+makeZombies(5);
 placeStick('L',false);placeStick('R',false);
 requestAnimationFrame(frame);
 var introEl=$('intro');
