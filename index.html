@@ -304,7 +304,7 @@
       <div><b>🎯</b>Direito: mirar e atirar • botão 🔭 ajusta a mira da arma</div>
       <div><b>🎰</b>Roleta sorteia 1 de 8 mapas a cada partida</div>
     </div>
-    <div class="ver">Jetpack War • Versão V9.beta</div>
+    <div class="ver">Jetpack War • Versão V10.beta</div>
   </div>
 </div>
 
@@ -360,7 +360,11 @@
 <script>
 "use strict";
 /* ============================================================
-   JETPACK WAR — 8 jogadores, todos contra todos (V9.beta)
+   JETPACK WAR — 8 jogadores, todos contra todos (V10.beta)
+   V10: nitro do jetpack bem mais demorado pra acabar — o
+   tanque cheio agora dura ~9 segundos de voo direto (antes
+   acabava em ~2,4s) e recarrega mais rápido, pra voar
+   bastante. Na Lua continua infinito.
    V9: 3 mapas novos na roleta (agora são 8): Ilhas do Céu
    (o mundo da capa virando mapa jogável — ilhas flutuantes,
    torres e pontes no pôr do sol roxo e laranja), Morro do
@@ -960,15 +964,18 @@ function physicsStep(p,input,dt){
     p.vy-=2650*dt;
     if(p.vy<-300)p.vy=-300; /* subida bem mais lenta e controlada */
     if(fuelInfinite())p.fuel=100; /* lua: o jetpack não acaba */
-    else p.fuel=Math.max(0,p.fuel-42*dt);
+    /* nitro bem mais demorado pra acabar (V10): tanque cheio
+       dura ~9 segundos de voo direto, pra voar bastante */
+    else p.fuel=Math.max(0,p.fuel-11*dt);
     p.jetting=true;p.lastJet=now;
     if(Math.random()<.45){
       particles.push({x:p.x-p.face*13+rand(-3,3),y:p.y+16,vx:-p.vx*.15+rand(-25,25),vy:rand(190,300),
         life:rand(.14,.3),t:0,col:Math.random()<.5?'#ffb042':'#ffd23f',size:rand(3,6),grav:0});
       if(particles.length>340)particles.shift();
     }
-  }else if(now-(p.lastJet||0)>450){
-    p.fuel=Math.min(100,p.fuel+(p.grounded?48:16)*dt);
+  }else if(now-(p.lastJet||0)>300){
+    /* recarga rápida também: no chão enche em ~1,5s */
+    p.fuel=Math.min(100,p.fuel+(p.grounded?70:26)*dt);
   }
   p._jetHeld=wantJet;
   if(input.crouch&&!p.grounded)p.vy+=1500*dt; /* queda rápida / descer na lua */
