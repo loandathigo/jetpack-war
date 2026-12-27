@@ -141,7 +141,16 @@
     border:1px solid rgba(255,255,255,.18);border-radius:10px;
     padding:4px 8px;font-weight:700;
     box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
-  #statusBox{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:8px;width:132px}
+  /* V27: fileira de cima numa linha so — vida (esquerda),
+     tempo da partida (meio) e mira 1x/botoes (direita).
+     Antes cada um era posicionado solto e no celular o
+     tempo descia pra segunda fileira, ficando sobreposto
+     e bugado em cima da caixa das armas. Agora e um flex:
+     o tempo fica la em cima, entre a vida e a mira 1x,
+     e nada se sobrepoe em nenhuma largura de tela. */
+  #topBar{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;
+    display:flex;align-items:flex-start;justify-content:space-between;gap:6px;pointer-events:none}
+  #statusBox{flex:0 1 auto;width:max-content;min-width:132px;max-width:min(216px,56vw)}
   .barRow{display:flex;align-items:center;gap:5px;margin:1px 0}
   .barRow .ic{font-size:12px;width:15px;text-align:center}
   .bar{flex:1;height:8px;background:rgba(255,255,255,.16);border-radius:7px;overflow:hidden}
@@ -150,14 +159,36 @@
   #shieldFill{background:linear-gradient(90deg,#39d5f2,#6ee7ff)}
   #fuelFill{background:linear-gradient(90deg,#ffb042,#ffd23f)}
   .barNum{font-size:13px;min-width:24px;text-align:right}
-  #weaponLine{font-size:15px;margin-top:2px;letter-spacing:.02em;line-height:1.15;white-space:nowrap}
+  /* V26: duas armas — tocar aqui troca principal/secundaria */
+  #weaponBox{display:block;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;margin-top:3px;padding:3px 6px 4px;text-align:left;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:8px;
+    color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #weaponBox:active{background:rgba(255,210,63,.22)}
+  #weaponLine{display:block;font-size:15px;letter-spacing:.02em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #weaponLine span{color:#ffd23f}
-  #timerBox{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
-    text-align:center;padding:2px 10px}
+  #weaponLine2{display:block;font-size:12.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9d8f2;opacity:.88}
+  #weaponLine2 span{color:#ffd23f}
+  #weaponLine2 .swap{margin-right:4px}
+  /* V26: opcao de pegar a arma do chao — botaozinho pequeno
+     e discreto, pra nao atrapalhar a jogabilidade; so pega
+     se clicar nele */
+  /* V28: bem pequeno e discreto — uma linha so, so o nome
+     da arma e a opcao de troca (⇄), sem segunda linha */
+  #pickupBtn{position:absolute;left:50%;transform:translateX(-50%);
+    bottom:calc(92px + env(safe-area-inset-bottom,0px) + var(--bottom-padding,0px));
+    width:max-content;max-width:60vw;padding:3px 10px;text-align:center;color:#fff;font:inherit;
+    font-size:11px;font-weight:700;letter-spacing:.01em;line-height:1.3;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+    background:rgba(10,15,26,.5);
+    border:1px solid rgba(255,210,63,.45);border-radius:999px;cursor:pointer;
+    box-shadow:0 2px 6px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent}
+  #pickupBtn:active{transform:translateX(-50%) scale(.97);background:rgba(255,210,63,.25)}
+  #timerBox{flex:none;text-align:center;padding:2px 10px}
   #timer{font-family:"Black Ops One",sans-serif;font-size:19px;line-height:1.05}
   #timer.low{color:#ff5a5a}
-  #playersLine{font-size:12.5px;color:#c9d8f2;line-height:1}
-  #topRight{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;display:flex;gap:5px;align-items:flex-start}
+  #playersLine{font-size:12.5px;color:#c9d8f2;line-height:1;white-space:nowrap}
+  #topRight{flex:0 1 auto;min-width:0;display:flex;gap:5px;align-items:flex-start;
+    justify-content:flex-end;flex-wrap:wrap}
   .iconBtn{width:38px;height:38px;border-radius:10px;font-size:17px;color:#fff;
     background:rgba(10,15,26,.62);border:1.5px solid rgba(255,255,255,.22)}
   #scopeBtn{height:38px;min-width:56px;padding:0 8px;border-radius:10px;font-size:17px;font-weight:700;
@@ -354,13 +385,14 @@
     .big{height:50px;font-size:21px;margin-top:12px}
     #codeIn{height:48px}#joinBtn{height:48px}
     #trainBtn,#settingsBtn{height:46px;font-size:19px;margin-top:10px}
-    #statusBox{width:118px;padding:4px 7px}
-    #timerBox{top:calc(86px + env(safe-area-inset-top,0px));padding:2px 10px}
+    #statusBox{width:112px;min-width:112px;padding:4px 7px}
+    /* V27: o tempo fica na fileira de cima, entre a vida e
+       a mira 1x — nao desce mais pra cima das armas */
+    #timerBox{padding:2px 8px;max-width:150px}
     #timer{font-size:18px}
+    #playersLine{font-size:11px}
     #feed{top:138px;font-size:12.5px}
-    #topRight{flex-wrap:wrap;justify-content:flex-end;max-width:196px}
     #codeChip{order:5}
-    #timerBox{max-width:150px}
     .iconBtn{width:36px;height:36px;font-size:16px}
     #scopeBtn{height:36px;min-width:52px;font-size:16px}
     #codeChip{height:36px;font-size:14px;padding:3px 7px}
@@ -379,11 +411,15 @@
 </div>
 
 <div id="hud" class="hidden">
+  <div id="topBar">
   <div id="statusBox" class="chip">
     <div class="barRow"><span class="ic">❤️</span><div class="bar"><i id="hpFill" style="width:100%"></i></div><span class="barNum" id="hpNum">100</span></div>
     <div class="barRow" id="shieldRow" style="display:none"><span class="ic">🛡️</span><div class="bar"><i id="shieldFill" style="width:0%"></i></div><span class="barNum" id="shieldNum">0</span></div>
     <div class="barRow"><span class="ic">🚀</span><div class="bar"><i id="fuelFill" style="width:100%"></i></div><span class="barNum" id="fuelNum">100</span></div>
-    <div id="weaponLine">🔫 Pistola <span>∞</span></div>
+    <button id="weaponBox" title="Tocar pra trocar de arma (principal e secundaria)">
+      <span id="weaponLine">🔫 Pistola <span>∞</span></span>
+      <span id="weaponLine2"><span class="swap">🔁</span>2ª: —</span>
+    </button>
   </div>
   <div id="timerBox" class="chip">
     <div id="timer">5:00</div>
@@ -398,6 +434,8 @@
     <button class="iconBtn" id="fsBtn" title="Tela cheia">⛶</button>
     <button class="iconBtn" id="exitBtn" title="Sair">✕</button>
   </div>
+  </div>
+  <button id="pickupBtn" class="hidden" title="Pegar a arma do chão"></button>
   <div id="feed"></div>
   <div id="toast"></div>
   <div id="respawnMsg" class="hidden">VOCÊ MORREU<small id="respawnSub">voltando em 3…</small></div>
@@ -452,7 +490,7 @@
     <button id="trainBtn">🧟 MODO ZUMBI</button>
     <button id="settingsBtn">⚙️ CONFIGURAÇÕES</button>
     <div id="menuStatus"></div>
-    <div class="ver">Jetpack War • Versão V24.beta</div>
+    <div class="ver">Jetpack War • Versão V28.beta</div>
   </div>
 </div>
 
@@ -569,7 +607,31 @@
   });
 })();
 /* ============================================================
-   JETPACK WAR — 8 jogadores, todos contra todos (V24.beta)
+   JETPACK WAR — 8 jogadores, todos contra todos (V28.beta)
+   V27: o tempo da partida (5:00) saiu do meio do HUD,
+   onde ficava sobreposto e bugado em cima da caixa das
+   armas no celular. Agora a fileira de cima é uma linha
+   só: vida na esquerda, tempo no meio e mira 1x/botões
+   na direita — o tempo fica lá em cima, entre a mira 1x
+   e a vida, sem sobrepor nada.
+   V26: queda um pouquinho mais lenta ainda. E DUAS ARMAS:
+   principal e secundária — tocando onde fica a arma no
+   HUD (ou tecla F) troca pra outra que já pegou. Quando a
+   munição acaba, a arma FICA na mão, vazia: não volta pra
+   pistola e não atira (só clique seco, mira vermelha).
+   Só volta a atirar pegando munição dela de novo no mapa
+   — ou trocando pra secundária. Arma nova entra na mão e
+   a que tava vai pra secundária com a munição que tinha.
+   E arma do chão NÃO pega sozinha: pisou/perto dela,
+   aparece um botãozinho pequeno e discreto de pegar na
+   tela — só troca se clicar nele (ou tecla C), pra não
+   perder a arma sem querer passando
+   por cima. Vida e escudo seguem pegando sozinhos.
+   V25: QUEDA SUAVE — soltou o jetpack, o personagem não
+   cai mais que nem pedra: a gravidade da queda é menor e
+   a velocidade de descida tem teto, então ele demora mais
+   pra cair e desce devagar, mas continua caindo (não
+   flutua). Segurar pra baixo continua sendo queda rápida.
    V24: MÚSICA NO MENU no pique de soldados — nada de
    musiquinha de bandinha do exército: é canto grave de
    tropa em uníssono, pisada pesada, tambor de guerra e
@@ -1151,11 +1213,25 @@ function cycleScope(){
   mechClick(.11,2400+scopeLevel*160,0); /* clique da luneta */
   refreshHUD();
 }
+/* V26: troca principal <-> secundária (tocar na arma no
+   HUD ou tecla F). A munição de cada uma fica guardada
+   do jeito que tava — vazia continua vazia. */
+function swapWeapon(){
+  if(mode!=='game'||me.dead||ended)return;
+  if(!me.weapon2){toast('🔁 Pega outra arma no mapa pra ter a 2ª');mechClick(.09,850,0);return;}
+  var tw=me.weapon,ta=me.ammo;
+  me.weapon=me.weapon2;me.ammo=me.ammo2;
+  me.weapon2=tw;me.ammo2=ta;
+  scopeLevel=weaponScope(me.weapon);
+  mechClick(.14,1900,0);mechClick(.12,2600,.07); /* click-clack da troca */
+  refreshHUD();
+  if(online)sendStateNow(); /* os outros veem a arma nova na mão */
+}
 var hitmarkUntil=0,hurtDir=null,hurtUntil=0;
 
 function makePlayer(id,name,color,isBot,isMe){
   return {id:id,name:name,color:color,isBot:!!isBot,isMe:!!isMe,isZombie:false,lungeUntil:0,
-    x:1300,y:700,vx:0,vy:0,tx:1300,ty:700,aim:0,face:1,hp:100,shield:0,weapon:'pistol',ammo:Infinity,slashUntil:0,slashDir:1,
+    x:1300,y:700,vx:0,vy:0,tx:1300,ty:700,aim:0,face:1,hp:100,shield:0,weapon:'pistol',ammo:Infinity,weapon2:null,ammo2:0,slashUntil:0,slashDir:1,
     grenades:3,kills:0,deaths:0,dead:false,respawnAt:0,fuel:100,jetting:false,crouch:false,
     power:'shield',powerUntil:0,powerCdUntil:0,dashUntil:0,dashVx:0,dashVy:0,team:0,
     grounded:false,walk:0,fireCd:0,invulnUntil:0,flashUntil:0,lastSeen:0,ja:0,
@@ -1212,11 +1288,12 @@ function resetEntity(p,spawn,freshMatch){
   p.crouch=false;p._hh=31;p._jetHeld=false;p.grounded=false;p.jetting=false;
   /* nasce sempre fora de qualquer bloco (nunca preso dentro do chão) */
   for(var guard=0;guard<60&&rectHitsSolid(p.x,p.y,16,31);guard++)p.y-=12;
-  if(p.isZombie){p.weapon='none';p.ammo=0;p.grenades=0;} /* zumbi não pega arma */
-  else{p.weapon='pistol';p.ammo=Infinity;p.grenades=3;}
+  if(p.isZombie){p.weapon='none';p.ammo=0;p.weapon2=null;p.ammo2=0;p.grenades=0;} /* zumbi não pega arma */
+  else{p.weapon='pistol';p.ammo=Infinity;p.weapon2=null;p.ammo2=0;p.grenades=3;}
   p.fuel=100;
   if(p.isMe){scopeLevel=1;scopeAnim=1;} /* todo mundo começa de pistola, mira 1x */
   p.invulnUntil=Date.now()+1500;p.fireCd=0;
+  if(p.isMe&&typeof hidePickupBtn==='function')hidePickupBtn();
   burst(p.x,p.y,'#5cffab',14,180);
 }
 
@@ -1665,6 +1742,13 @@ function losClear(x1,y1,x2,y2){
   return true;
 }
 var GRAV=1550,RUN=235; /* V21: personagem anda mais devagar (antes 305, rápido demais) */
+/* V25/V26: queda suave — no ar, sem jetpack, a gravidade
+   que puxa pra baixo é bem menor (600 em vez de 1550; na
+   V25 era 760 e ainda tava rápido) e a velocidade de
+   descida para em 380 (V25: 460). Ele demora mais pra
+   cair e desce devagar, mas cai de verdade: não flutua
+   nem fica parado no ar. */
+var FALL_GRAV=600,FALL_MAX=380;
 /* Física refeita (V3) — o personagem não fica mais preso no chão:
    - passos pequenos (substeps), sem atravessar nem enterrar no chão;
    - colisão separada por eixo usando a posição anterior, então o
@@ -1723,9 +1807,18 @@ function physicsStep(p,input,dt){
     var fr=(p.crouch?5200:(p.grounded?2600:260))*dt;
     if(Math.abs(p.vx)<=fr)p.vx=0;else p.vx-=Math.sign(p.vx)*fr;
   }
-  if(!dashing)p.vy+=GRAV*mapGrav()*dt; /* na lua mapGrav é 0: flutua */
   p.jetting=false;
   var wantJet=!dashing&&!!input.jet&&(fuelInfinite()||p.fuel>0)&&!p.crouch;
+  if(!dashing){
+    /* V25: soltou o jetpack e já está descendo (sem segurar
+       pra baixo), a queda é suave: gravidade menor, demora
+       mais pra descer. Ainda subindo, voando, no chão ou
+       segurando pra baixo, a gravidade é a normal de sempre
+       — assim ele não fica pendurado no topo do voo, só cai
+       mais devagar. Na lua mapGrav é 0. */
+    var grav=(!p.grounded&&!wantJet&&!input.crouch&&p.vy>=0)?FALL_GRAV:GRAV;
+    p.vy+=grav*mapGrav()*dt;
+  }
   if(wantJet){
     if(p.grounded&&!p._jetHeld)p.vy=Math.min(p.vy,-175); /* impulso de saída, suave */
     p.vy-=2150*dt;
@@ -1748,7 +1841,10 @@ function physicsStep(p,input,dt){
   if(!dashing&&input.crouch&&!p.grounded)p.vy+=1500*dt; /* queda rápida / descer na lua */
   if(!dashing&&mapGrav()===0&&!wantJet&&!input.crouch&&!p.grounded)
     p.vy*=Math.pow(.4,dt); /* flutuando: a deriva para aos poucos */
-  p.vy=dashing?clamp(p.vy,-1020,1020):clamp(p.vy,-380,980);
+  /* V26: teto da descida suave (380). Só segurando pra
+     baixo ele desce rápido de propósito (até 900). */
+  var maxFall=(input.crouch&&!p.grounded)?900:FALL_MAX;
+  p.vy=dashing?clamp(p.vy,-1020,1020):clamp(p.vy,-380,maxFall);
 
   var wasGrounded=p.grounded;
   /* ---- eixo X: só paredes de verdade (o chão não conta) ---- */
@@ -1810,7 +1906,7 @@ function physicsStep(p,input,dt){
   }
   p.x=clamp(p.x,44+hw,WORLD.w-44-hw);
   p.y=clamp(p.y,hh+6,WORLD.h-hh-2);
-  if(p.grounded&&!wasGrounded&&(p.fallV||0)>430)
+  if(p.grounded&&!wasGrounded&&(p.fallV||0)>320)
     smoke(p.x,p.y+hh-4,4,'rgba(216,190,150,.55)');
   p.fallV=p.grounded?0:Math.max(p.fallV||0,p.vy);
   if(p.grounded&&Math.abs(p.vx)>190&&Math.random()<.08)
@@ -1907,8 +2003,15 @@ function tryFire(p){
   var now=Date.now();
   if(p.dead||ended||now<p.fireCd)return;
   var w=WEAPONS[p.weapon];
-  if(p.ammo<=0){p.weapon='pistol';p.ammo=Infinity;if(p.isMe)scopeLevel=1;w=WEAPONS.pistol;
-    if(p.isMe)toast('Sem munição! Pistola na mão');}
+  /* V26: munição acabou, a arma FICA na mão, vazia — não
+     volta pra pistola. Não atira: só o clique seco. Só
+     volta a atirar pegando munição dela de novo no mapa
+     (ou trocando pra secundária tocando na arma). */
+  if(p.ammo<=0){
+    p.fireCd=now+340; /* clique seco sem metralhar o som */
+    if(p.isMe)mechClick(.13,1250,0);
+    return;
+  }
   p.fireCd=now+w.rate;
   if(p.ammo!==Infinity)p.ammo--;
   var dmgMul=powerActive(p,'strong',now)?2:1; /* 🔥 tiro forte: dano em dobro, uma arma só (V22) */
@@ -1956,7 +2059,11 @@ function tryFire(p){
   var dCam=Math.sqrt(dist2(p.x,p.y,cam.x,cam.y));
   sndShoot(w.snd,clamp(.2-dCam/5200,.015,.2));
   if(p.isMe&&online)sendEnv({t:'b',x:Math.round(tip.x),y:Math.round(tip.y),w:p.weapon,s:shots});
-  if(p.isMe&&p.ammo===0){p.weapon='pistol';p.ammo=Infinity;scopeLevel=1;toast('Munição acabou — Pistola');sendStateNow();}
+  if(p.isMe&&p.ammo===0){ /* acabou: arma vazia continua na mão (V26) */
+    toast(p.weapon2?'🚫 Sem munição! Toca na arma pra trocar ou pega munição de novo'
+                   :'🚫 Sem munição! Pega munição dela de novo pra atirar',2400);
+    refreshHUD();sendStateNow();
+  }
 }
 function throwGrenade(p){
   if(p.dead||ended||p.grenades<=0||frozenByRoulette())return;
@@ -2129,43 +2236,102 @@ function updateBullets(dt){
   }
 }
 
-/* ---------------- pickups ---------------- */
-function checkPickups(p){
-  if(p.dead)return;
+/* ---------------- pickups ----------------
+   V26: arma do chão NÃO pega sozinha. Pisou/perto dela,
+   aparece o botão de pegar na tela — só troca se clicar
+   (ou tecla C). Assim ninguém perde a arma sem querer
+   passando por cima. Vida e escudo pegam sozinhos. */
+var nearPickup=null,nearPickupKey='';
+function weaponPickupOffer(pk){
+  /* o que o botão oferece; null = não vale mostrar */
+  var w=WEAPONS[pk.type];
+  if(!w)return null;
+  if(me.weapon===pk.type){
+    if(me.ammo>=w.ammo)return null; /* já tá cheia */
+    return {main:'🔋 '+w.name};
+  }
+  if(me.weapon2===pk.type){
+    if(me.ammo2>=w.ammo)return null;
+    return {main:'🔋 '+w.name};
+  }
+  return {main:'⇄ '+w.name};
+}
+function paintPickupBtn(pk,offer){
+  var key=pk?(pk.id+'|'+offer.main):'';
+  if(key===nearPickupKey)return;
+  nearPickupKey=key;nearPickup=pk;
+  var btn=$('pickupBtn');
+  if(!pk){btn.classList.add('hidden');return;}
+  btn.textContent=offer.main;
+  btn.classList.remove('hidden');
+}
+function hidePickupBtn(){paintPickupBtn(null,null);}
+function takePickup(){
+  var pk=nearPickup;
+  if(!pk||mode!=='game'||me.dead||ended)return;
   var now=Date.now();
+  if(now<pk.until||dist2(me.x,me.y,pk.x,pk.y)>92*92||!weaponPickupOffer(pk)){
+    hidePickupBtn();return; /* sumiu, longe ou não vale mais */
+  }
+  var w=WEAPONS[pk.type];
+  /* duas armas: mesma da mão enche ela (é assim que a arma
+     vazia volta a atirar); mesma da secundária enche a
+     secundária sem trocar; arma nova entra na mão e a que
+     tava vai pra secundária com a munição que tinha. */
+  if(me.weapon===pk.type){
+    var wasEmpty=me.ammo===0;
+    me.ammo=w.ammo;
+    toast(wasEmpty?'🔋 '+w.name+' com munição de novo!':w.icon+' '+w.name+' • munição cheia');
+  }else if(me.weapon2===pk.type){
+    me.ammo2=w.ammo;
+    toast('🔋 Munição da '+w.name+' cheia (2ª arma)');
+  }else{
+    me.weapon2=me.weapon;me.ammo2=me.ammo;
+    me.weapon=pk.type;me.ammo=w.ammo;
+    scopeLevel=weaponScope(pk.type);
+    toast(w.icon+' '+w.name+(weaponScope(pk.type)>1?' • 🔭 '+weaponScope(pk.type)+'x':'')+
+      ' • 2ª: '+WEAPONS[me.weapon2].name);
+  }
+  pk.until=now+13000;
+  sndPickup();refreshHUD();
+  floater(me.x,me.y-56,w.name,'#ffd23f');
+  burst(pk.x,pk.y,'#ffd23f',12,190,.45,4);
+  if(online){sendEnv({t:'p',id:pk.id,dur:pk.until-now});sendStateNow();}
+  hidePickupBtn();
+}
+function checkPickups(p){
+  if(p.dead){if(p.isMe)hidePickupBtn();return;}
+  var now=Date.now(),best=null,bestOffer=null,bestD=74*74;
   for(var i=0;i<PICKUPS.length;i++){
     var pk=PICKUPS[i];
     if(now<pk.until)continue;
-    if(dist2(p.x,p.y,pk.x,pk.y)>52*52)continue;
-    if(pk.type==='shield'){
-      if(p.shield>=100)continue;
-      p.shield=100;
-      pk.until=now+16000;
-      if(p.isMe){toast('🛡️ Escudo!');sndPickup();refreshHUD();}
-      floater(p.x,p.y-56,'🛡️ ESCUDO','#6ee7ff');
-    }else if(pk.type==='hp'){
-      if(p.hp>=100&&p.grenades>=3)continue;
-      p.hp=Math.min(100,p.hp+55);p.grenades=Math.min(5,p.grenades+1);
-      pk.until=now+16000;
-      if(p.isMe){toast('❤️ +55  💣 +1');sndPickup();}
-      floater(p.x,p.y-56,'+55 ❤️','#2eff96');
-    }else{
-      var w=WEAPONS[pk.type];
-      if(p.weapon===pk.type&&p.ammo>=w.ammo)continue;
-      var sameWeapon=p.weapon===pk.type;
-      p.weapon=pk.type;p.ammo=w.ammo;
-      pk.until=now+13000;
-      if(p.isMe){
-        if(!sameWeapon)scopeLevel=weaponScope(pk.type);
-        toast(w.icon+' '+w.name+(weaponScope(pk.type)>1?' • 🔭 '+weaponScope(pk.type)+'x':''));
-        sndPickup();refreshHUD();
+    var d2=dist2(p.x,p.y,pk.x,pk.y);
+    if(pk.type==='shield'||pk.type==='hp'){
+      if(d2>52*52)continue; /* vida/escudo: pega sozinho */
+      if(pk.type==='shield'){
+        if(p.shield>=100)continue;
+        p.shield=100;
+        pk.until=now+16000;
+        if(p.isMe){toast('🛡️ Escudo!');sndPickup();refreshHUD();}
+        floater(p.x,p.y-56,'🛡️ ESCUDO','#6ee7ff');
+      }else{
+        if(p.hp>=100&&p.grenades>=3)continue;
+        p.hp=Math.min(100,p.hp+55);p.grenades=Math.min(5,p.grenades+1);
+        pk.until=now+16000;
+        if(p.isMe){toast('❤️ +55  💣 +1');sndPickup();}
+        floater(p.x,p.y-56,'+55 ❤️','#2eff96');
       }
-      floater(p.x,p.y-56,w.name,'#ffd23f');
+      burst(pk.x,pk.y,'#ffd23f',12,190,.45,4);
+      if(p.isMe&&online){sendEnv({t:'p',id:pk.id,dur:pk.until-now});sendStateNow();}
+      break;
     }
-    burst(pk.x,pk.y,'#ffd23f',12,190,.45,4);
-    if(p.isMe&&online){sendEnv({t:'p',id:pk.id,dur:pk.until-now});sendStateNow();}
-    break;
+    /* arma: só mostra a opção, quem decide é o jogador */
+    if(p.isMe&&d2<bestD){
+      var offer=weaponPickupOffer(pk);
+      if(offer){best=pk;bestOffer=offer;bestD=d2;}
+    }
   }
+  if(p.isMe)paintPickupBtn(best,bestOffer);
 }
 
 /* ---------------- poder especial ---------------- */
@@ -3074,6 +3240,7 @@ function hudSet(key,val,fn){
   hudCache[key]=val;fn(val);
 }
 function refreshHUD(){
+  if((me.dead||ended||mode!=='game')&&nearPickup)hidePickupBtn(); /* V26 */
   var hpW=Math.round(clamp(me.hp,0,100));
   hudSet('hpW',hpW,function(v){$('hpFill').style.width=v+'%';});
   hudSet('hpCol',me.hp>50?2:(me.hp>25?1:0),function(v){
@@ -3092,8 +3259,14 @@ function refreshHUD(){
   var w=WEAPONS[me.weapon]||WEAPONS.pistol;
   hudSet('weapon',w.icon+' '+w.name+' <span'+
     (me.ammo!==Infinity&&me.ammo<=5?' style="color:#ff5a5a"':'')+'>'+
-    (me.ammo===Infinity?'∞':me.ammo)+'</span>',
+    (me.ammo===Infinity?'∞':(me.ammo===0?'0 • SEM MUNIÇÃO':me.ammo))+'</span>',
     function(v){$('weaponLine').innerHTML=v;});
+  var w2=me.weapon2?WEAPONS[me.weapon2]:null;
+  hudSet('weapon2','<span class="swap">🔁</span>'+(w2?('2ª: '+w2.icon+' '+w2.name+' <span'+
+      (me.ammo2!==Infinity&&me.ammo2<=5?' style="color:#ff5a5a"':'')+'>'+
+      (me.ammo2===Infinity?'∞':(me.ammo2===0?'0 • SEM MUNIÇÃO':me.ammo2))+'</span>')
+    :'2ª: —'),
+    function(v){$('weaponLine2').innerHTML=v;});
   hudSet('gren',me.grenades,function(v){$('grenNum').textContent=v;});
   var pd=powerDef(me),nowP=Date.now();
   hudSet('powerIcon',pd.icon,function(v){$('powerIcon').textContent=v;});
@@ -3197,6 +3370,8 @@ addEventListener('keydown',function(e){
     if(e.code==='KeyG')throwGrenade(me);
     if((e.code==='KeyE'||e.code==='ShiftLeft'||e.code==='ShiftRight')&&!e.repeat)activatePower();
     if(e.code==='KeyV'||e.code==='KeyQ')cycleScope();
+    if(e.code==='KeyF'&&!e.repeat)swapWeapon(); /* V26: F troca de arma no PC */
+    if(e.code==='KeyC'&&!e.repeat)takePickup(); /* V26: C pega a arma do chão */
     if(e.code==='Tab'){e.preventDefault();showScore(true);}
     if(e.code==='KeyM')toggleSound();
   }
@@ -3649,6 +3824,14 @@ $('soundBtn').onclick=function(){initAudio();toggleSound();};
 $('againBtn').onclick=function(){doResetMatch(true);};
 $('scopeBtn').addEventListener('pointerdown',function(e){
   e.preventDefault();initAudio();cycleScope();
+});
+$('weaponBox').addEventListener('pointerdown',function(e){
+  if(editingControls||settingsOpen)return;
+  e.preventDefault();initAudio();swapWeapon(); /* V26: tocar na arma troca */
+});
+$('pickupBtn').addEventListener('pointerdown',function(e){
+  if(editingControls||settingsOpen)return;
+  e.preventDefault();initAudio();takePickup(); /* V26: so pega clicando */
 });
 $('grenBtn').addEventListener('pointerdown',function(e){
   if(editingControls||settingsOpen)return; /* no editor, arrasta — nao joga granada */
@@ -5402,12 +5585,12 @@ function render(now){
     ctx.setLineDash([11*scopeK,10*scopeK]);
     ctx.strokeStyle='rgba(10,15,26,.4)';ctx.lineWidth=4.4*scopeK;
     ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(ex,ey);ctx.stroke();
-    ctx.strokeStyle='rgba(255,255,255,.88)';ctx.lineWidth=2.4*scopeK;
+    ctx.strokeStyle=me.ammo===0?'rgba(255,90,90,.5)':'rgba(255,255,255,.88)';ctx.lineWidth=2.4*scopeK; /* V26: vazia, tracinho vermelho */
     ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(ex,ey);ctx.stroke();
     ctx.setLineDash([]);
     var aimD=(me.weapon==='sniper'?132:96)*scopeK;
     var ax=me.x+Math.cos(me.aim)*aimD,ay=me.y-6+Math.sin(me.aim)*aimD;
-    var ac=me.weapon==='laser'?'rgba(140,240,255,.95)':'rgba(255,255,255,.88)';
+    var ac=me.ammo===0?'rgba(255,90,90,.9)':(me.weapon==='laser'?'rgba(140,240,255,.95)':'rgba(255,255,255,.88)');
     ctx.strokeStyle=ac;ctx.lineWidth=2.2*scopeK;
     ctx.beginPath();ctx.arc(ax,ay,(me.weapon==='sniper'?14:9)*scopeK,0,7);ctx.stroke();
     ctx.beginPath();
