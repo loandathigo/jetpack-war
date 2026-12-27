@@ -344,7 +344,7 @@
     <button id="trainBtn">🧟 MODO ZUMBI</button>
     <button id="settingsBtn">⚙️ CONFIGURAÇÕES</button>
     <div id="menuStatus"></div>
-    <div class="ver">Jetpack War • Versão V16.beta</div>
+    <div class="ver">Jetpack War • Versão V18.beta</div>
   </div>
 </div>
 
@@ -441,7 +441,16 @@
   });
 })();
 /* ============================================================
-   JETPACK WAR — 8 jogadores, todos contra todos (V16.beta)
+   JETPACK WAR — 8 jogadores, todos contra todos (V18.beta)
+   V18: zumbi nasce bem mais devagar — depois de morrer, ele
+   demora de 10 a 13 segundos pra nascer de novo (antes era
+   3s, rápido demais), um de cada vez, e sempre longe de
+   você, nunca colado. Você continua voltando em 3s.
+   V17: sniper bem mais rápida — 600ms entre um tiro e outro
+   (antes 1250ms, demorava muito depois de atirar) — e com
+   barulho igual na vida real: um POOOUM bem alto, com estalo
+   seco, estrondo grave comprido, eco rolando ao longe e
+   clique do ferrolho. É o som mais alto do jogo.
    V16: MODO ZUMBI no lugar dos robôs — pra ser diferente
    de todos. São 7 zumbis de jetpack voando atrás de você:
    eles NÃO pegam arma nem item, só voam mesmo e, se
@@ -832,8 +841,10 @@ var WEAPONS={
   /* 12: 7 balins de 20 = até 140 de perto (mata de um tiro);
      o dano de cada balim cai com a distância (ver updateBullets) */
   shotgun:{scope:2,name:'Escopeta 12',icon:'💥',dmg:20,rate:780,speed:920,spread:.13,ammo:14,pellets:7,len:42,thick:10,col:'#b07a45',kick:230,snd:3},
-  /* sniper: 150 de dano, mata com um tiro só (a vida é 100) */
-  sniper:{scope:8,name:'Sniper .50',icon:'🔭',dmg:150,rate:1250,speed:2350,spread:.001,ammo:10,len:62,thick:7,col:'#46536b',kick:260,snd:4,pierce:true,life:1.5},
+  /* sniper: 150 de dano, mata com um tiro só (a vida é 100).
+     V17: atira bem mais rápido — 600ms entre um tiro e outro
+     (antes era 1250ms, demorava muito depois de atirar) */
+  sniper:{scope:8,name:'Sniper .50',icon:'🔭',dmg:150,rate:600,speed:2350,spread:.001,ammo:10,len:62,thick:7,col:'#46536b',kick:260,snd:4,pierce:true,life:1.5},
   rocket:{scope:3,name:'Lança-foguetes',icon:'🚀',dmg:150,rate:1150,speed:720,spread:.01,ammo:6,len:52,thick:15,col:'#5e7a4a',kick:150,snd:5,boom:132},
   minigun:{scope:2,name:'Minigun',icon:'🌪️',dmg:6,rate:56,speed:1120,spread:.095,ammo:140,len:46,thick:13,col:'#3d4852',kick:18,snd:6},
   laser:{scope:4,name:'Raio Laser',icon:'⚡',dmg:23,rate:205,speed:2450,spread:.004,ammo:26,len:46,thick:10,col:'#274b63',kick:24,snd:7,pierce:true,life:1.1},
@@ -916,7 +927,9 @@ function isHost(){
   return hostId===me.id;
 }
 function pickSpawn(){
-  var others=allPlayers().filter(function(p){return p!==me&&!p.dead;});
+  /* longe de todo mundo vivo — inclusive de você, pro zumbi
+     não nascer colado em você */
+  var others=allPlayers().filter(function(p){return !p.dead;});
   var scored=SPAWNS.map(function(s){
     var m=1e12;
     others.forEach(function(p){m=Math.min(m,dist2(s.x,s.y,p.x,p.y));});
@@ -976,8 +989,7 @@ function sndShoot(kind,vol){
   else if(kind===1){noiseHit(.06,3000,vol*.8);}
   else if(kind===2){noiseHit(.12,2000,vol);tone(210,.08,vol*.6,'square',-130);}
   else if(kind===3){noiseHit(.22,1100,vol*1.5);tone(120,.16,vol,'square',-70);}
-  else if(kind===4){noiseHit(.34,1500,vol*1.6);tone(1050,.22,vol*.4,'sawtooth',-900);
-    setTimeout(function(){noiseHit(.07,3200,vol*.5,'highpass');},210);}
+  else if(kind===4){sndSniper(vol);}
   else if(kind===6){noiseHit(.05,3400,vol*.75);}
   else if(kind===7){tone(1750,.16,vol*.85,'sawtooth',-1450);tone(880,.12,vol*.4,'square',-620);}
   else if(kind===8){noiseHit(.16,520,vol*1.15);}
@@ -986,6 +998,48 @@ function sndShoot(kind,vol){
     tone(1400,.3,vol*.5,'sawtooth',-1100);}
   else if(kind===11){noiseHit(.14,900,vol*1.1,'highpass');tone(1600,.13,vol*.55,'sine',-1150);}
   else{noiseHit(.4,700,vol*1.2);tone(160,.35,vol*.7,'sawtooth',120);}
+}
+/* SNIPER .50 igual na vida real: um POOOUM bem alto — estalo
+   seco na hora, estrondo grave e comprido, eco rolando ao
+   longe e o clique do ferrolho. É o som mais alto do jogo.
+   Passa por um compressor pra poder ser bem alto e cheio sem
+   estourar/distorcer feio no alto-falante do celular. */
+function sndSniper(vol){
+  if(!AC||muted)return;
+  var t=AC.currentTime;
+  var comp=AC.createDynamicsCompressor();
+  comp.threshold.value=-18;comp.knee.value=12;comp.ratio.value=12;
+  comp.attack.value=.002;comp.release.value=.28;
+  var master=AC.createGain();
+  master.gain.value=Math.min(1,vol*5.2); /* bem alto de perto, audível de longe */
+  comp.connect(master);master.connect(AC.destination);
+  function nz(dur,freq,g,type,delay){
+    var src=AC.createBufferSource();src.buffer=AC._noise;src.loop=true;
+    var f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=.8;
+    var gn=AC.createGain(),s=t+(delay||0);
+    gn.gain.setValueAtTime(g,s);
+    gn.gain.linearRampToValueAtTime(g*.55,s+Math.min(.09,dur*.3));
+    gn.gain.exponentialRampToValueAtTime(.001,s+dur);
+    src.connect(f);f.connect(gn);gn.connect(comp);
+    src.start(s,Math.random()*.3);src.stop(s+dur+.05);
+  }
+  function tn(freq,dur,g,type,slide,delay){
+    var o=AC.createOscillator(),gn=AC.createGain(),s=t+(delay||0);
+    o.type=type;o.frequency.setValueAtTime(freq,s);
+    if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),s+dur);
+    gn.gain.setValueAtTime(g,s);
+    gn.gain.exponentialRampToValueAtTime(.001,s+dur);
+    o.connect(gn);gn.connect(comp);o.start(s);o.stop(s+dur+.05);
+  }
+  nz(.07,4200,1.5,'highpass',0);   /* estalo seco do tiro */
+  nz(.8,850,2.4,'lowpass',0);      /* POOOUM — estrondo principal, comprido */
+  nz(.45,2600,.9,'bandpass',0);    /* corpo do tiro */
+  tn(130,.62,1.5,'sine',-85,0);    /* grave que bate no peito */
+  tn(260,.28,.7,'triangle',-175,0);
+  nz(.55,620,.75,'lowpass',.17);   /* eco rolando */
+  nz(.7,430,.4,'lowpass',.36);     /* eco bem longe */
+  nz(.05,3400,.32,'highpass',.34); /* clique do ferrolho */
+  tn(900,.05,.18,'square',-500,.34);
 }
 function sndBoom(vol){noiseHit(.55,420,Math.min(.5,vol));tone(70,.5,Math.min(.4,vol*.8),'sine',-35);}
 function sndPickup(){tone(660,.09,.12,'square');setTimeout(function(){tone(990,.12,.12,'square');},70);}
@@ -1304,7 +1358,11 @@ function hurtEntity(p,amount,killerId,killerName,weaponName,fromX,fromY){
     if(navigator.vibrate)navigator.vibrate(35);
   }
   if(p.hp>0)return;
-  p.hp=0;p.dead=true;p.deaths++;p.respawnAt=Date.now()+3000;
+  p.hp=0;p.dead=true;p.deaths++;
+  /* zumbi demora bem mais pra nascer de novo (10 a 13s, um de
+     cada vez) — antes era 3s igual todo mundo e eles voltavam
+     rápido demais. Você continua voltando em 3s. */
+  p.respawnAt=Date.now()+(p.isZombie?10000+Math.random()*3000:3000);
   burst(p.x,p.y,p.color,30,330,.8,6);smoke(p.x,p.y,5);
   var selfKill=(killerId===p.id);
   if(p.isMe){
