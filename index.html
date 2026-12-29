@@ -490,7 +490,7 @@
     <button id="trainBtn">🧟 MODO ZUMBI</button>
     <button id="settingsBtn">⚙️ CONFIGURAÇÕES</button>
     <div id="menuStatus"></div>
-    <div class="ver">Jetpack War • Versão V28.beta</div>
+    <div class="ver">Jetpack War • Versão V29.beta</div>
   </div>
 </div>
 
@@ -607,7 +607,26 @@
   });
 })();
 /* ============================================================
-   JETPACK WAR — 8 jogadores, todos contra todos (V28.beta)
+   JETPACK WAR — 8 jogadores, todos contra todos (V29.beta)
+   V29: TIRO PEGANDO E TIRANDO DANO DE VERDADE. Jogando com
+   o amigo, o tiro parecia acertar mas não contava: o dano
+   era confirmado no celular de quem apanhava, e com o
+   atraso da rede o amigo já tinha saído do lugar quando a
+   bala chegava lá. Agora vale o que tu vê: acertou na tua
+   tela, o jogo avisa o celular do amigo e o dano conta na
+   hora (vale pra bala, explosão e granada). A caixa de
+   acerto ficou maior e a bala é testada no caminho todo
+   (não pula mais por cima de ninguém), então tiro que
+   encosta, pega — no amigo e nos zumbis. Todos os tiros
+   ficaram mais devagar e bem mais grossos, com dano mais
+   maneiro em todas as armas, e a listrinha azul da mira
+   ficou bem mais grossa. BAZUCA SEM LIMITE: o foguete voa
+   longe, atravessa o mapa inteiro e só explode quando
+   bater em alguma coisa (parede, chão, jogador, zumbi) —
+   se não bater em nada, passa direto, sem explodir no ar.
+   E o bonequinho ficou mais leve voando: o jetpack empurra
+   mais forte, responde mais rápido de lado e a descida é
+   mais suave, sem aquele peso travadão.
    V27: o tempo da partida (5:00) saiu do meio do HUD,
    onde ficava sobreposto e bugado em cima da caixa das
    armas no celular. Agora a fileira de cima é uma linha
@@ -1099,32 +1118,43 @@ function mapTheme(){return MAPS[currentMap].theme;}
 function mapGrav(){var m=MAPS[currentMap];return m.grav==null?1:m.grav;}
 function fuelInfinite(){return !!MAPS[currentMap].fuelInf;}
 
+/* V29: todos os tiros mais DEVAGAR e com DANO MAIS MANEIRO
+   (o Thiago sentiu o tiro rápido demais e sem tirar dano).
+   A vida (life) da bala cresceu junto, então o alcance não
+   encolheu — pelo contrário: a bala vai mais longe que antes
+   antes de sumir. O visual grosso fica no render e a caixa
+   de acerto maior fica no updateBullets. */
 var WEAPONS={
-  pistol:{scope:1,name:'Pistola',icon:'🔫',dmg:12,rate:280,speed:980,spread:.022,ammo:Infinity,len:26,thick:6,col:'#cfd8e3',kick:40,snd:0},
-  smg:{scope:2,name:'Metralhadora',icon:'🔫',dmg:8,rate:88,speed:1020,spread:.075,ammo:70,len:34,thick:8,col:'#9fb4d8',kick:26,snd:1},
-  rifle:{scope:4,name:'Rifle',icon:'🎯',dmg:15,rate:155,speed:1250,spread:.03,ammo:42,len:44,thick:8,col:'#7d8aa0',kick:70,snd:2},
-  /* 12: 7 balins de 20 = até 140 de perto (mata de um tiro);
-     o dano de cada balim cai com a distância (ver updateBullets) */
-  shotgun:{scope:2,name:'Escopeta 12',icon:'💥',dmg:20,rate:780,speed:920,spread:.13,ammo:14,pellets:7,len:42,thick:10,col:'#b07a45',kick:230,snd:3},
+  pistol:{scope:1,name:'Pistola',icon:'🔫',dmg:18,rate:280,speed:680,spread:.022,ammo:Infinity,len:26,thick:6,col:'#cfd8e3',kick:40,snd:0,life:2.4},
+  smg:{scope:2,name:'Metralhadora',icon:'🔫',dmg:12,rate:88,speed:720,spread:.075,ammo:70,len:34,thick:8,col:'#9fb4d8',kick:26,snd:1,life:2.2},
+  rifle:{scope:4,name:'Rifle',icon:'🎯',dmg:24,rate:155,speed:880,spread:.03,ammo:42,len:44,thick:8,col:'#7d8aa0',kick:70,snd:2,life:2.6},
+  /* 12: 7 balins de 26 = até 182 de perto (mata de um tiro);
+     o dano de cada balim cai com a distância (ver bulletDamage) */
+  shotgun:{scope:2,name:'Escopeta 12',icon:'💥',dmg:26,rate:780,speed:660,spread:.13,ammo:14,pellets:7,len:42,thick:10,col:'#b07a45',kick:230,snd:3,life:1.8},
   /* sniper: 150 de dano, mata com um tiro só (a vida é 100).
      V17: atira bem mais rápido — 600ms entre um tiro e outro
      (antes era 1250ms, demorava muito depois de atirar) */
-  sniper:{scope:8,name:'Sniper .50',icon:'🔭',dmg:150,rate:600,speed:2350,spread:.001,ammo:10,len:62,thick:7,col:'#46536b',kick:260,snd:4,pierce:true,life:1.5},
-  rocket:{scope:3,name:'Lança-foguetes',icon:'🚀',dmg:150,rate:1150,speed:720,spread:.01,ammo:6,len:52,thick:15,col:'#5e7a4a',kick:150,snd:5,boom:132},
-  minigun:{scope:2,name:'Minigun',icon:'🌪️',dmg:6,rate:56,speed:1120,spread:.095,ammo:140,len:46,thick:13,col:'#3d4852',kick:18,snd:6},
-  laser:{scope:4,name:'Raio Laser',icon:'⚡',dmg:23,rate:205,speed:2450,spread:.004,ammo:26,len:46,thick:10,col:'#274b63',kick:24,snd:7,pierce:true,life:1.1},
-  flame:{scope:1,name:'Lança-chamas',icon:'🔥',dmg:4,rate:68,speed:640,spread:.17,ammo:95,pellets:3,len:44,thick:12,col:'#7a3b22',kick:10,snd:8,life:.4},
-  gl:{scope:2,name:'Lança-granadas',icon:'🧨',dmg:62,rate:950,speed:800,spread:.012,ammo:8,len:46,thick:14,col:'#5a4a2f',kick:170,snd:9,boom:122,grav:540,life:2.2},
+  sniper:{scope:8,name:'Sniper .50',icon:'🔭',dmg:150,rate:600,speed:1600,spread:.001,ammo:10,len:62,thick:7,col:'#46536b',kick:260,snd:4,pierce:true,life:2.8},
+  /* BAZUCA SEM LIMITE (V29): life Infinity = o foguete NÃO
+     tem alcance máximo. Ele voa longe, atravessa o mapa
+     inteiro e só explode quando bater em alguma coisa
+     (parede, chão, jogador, zumbi). Se não bater em nada,
+     passa direto e sai do mapa sem explodir no ar. */
+  rocket:{scope:3,name:'Lança-foguetes',icon:'🚀',dmg:150,rate:1150,speed:560,spread:.01,ammo:6,len:52,thick:15,col:'#5e7a4a',kick:150,snd:5,boom:132,life:Infinity,grav:45},
+  minigun:{scope:2,name:'Minigun',icon:'🌪️',dmg:9,rate:56,speed:780,spread:.095,ammo:140,len:46,thick:13,col:'#3d4852',kick:18,snd:6,life:2.2},
+  laser:{scope:4,name:'Raio Laser',icon:'⚡',dmg:34,rate:205,speed:1650,spread:.004,ammo:26,len:46,thick:10,col:'#274b63',kick:24,snd:7,pierce:true,life:2.4},
+  flame:{scope:1,name:'Lança-chamas',icon:'🔥',dmg:6,rate:68,speed:520,spread:.17,ammo:95,pellets:3,len:44,thick:12,col:'#7a3b22',kick:10,snd:8,life:.55},
+  gl:{scope:2,name:'Lança-granadas',icon:'🧨',dmg:90,rate:950,speed:620,spread:.012,ammo:8,len:46,thick:14,col:'#5a4a2f',kick:170,snd:9,boom:122,grav:540,life:3.4},
   /* CANHÃO ZOMAZE: a melhor arma do jogo, super apelona —
      250 de dano (mata com um tiro só, nem escudo cheio
      segura), explosão letal de raio 150, projétil rápido,
      mira 6x. Só 5 tiros e um por mapa, pra ser disputado. */
-  cannon:{scope:6,name:'Canhão Zomaze',icon:'☠️',dmg:250,rate:850,speed:1900,spread:.004,ammo:5,len:60,thick:17,col:'#1f2a1c',kick:320,snd:10,boom:150,life:1.4},
+  cannon:{scope:6,name:'Canhão Zomaze',icon:'☠️',dmg:250,rate:850,speed:1350,spread:.004,ammo:5,len:60,thick:17,col:'#1f2a1c',kick:320,snd:10,boom:150,life:2.8},
   /* KATANA: corpo a corpo, golpe em arco de perto (alcance
      108), sem munição pra acabar. V21: mata com UMA porrada
      só (250 de dano — nem escudo cheio segura) e não faz
      barulho nenhum: golpe, acerto e morte silenciosos. */
-  katana:{scope:1,name:'Katana',icon:'🗡️',dmg:250,rate:380,speed:0,spread:0,ammo:Infinity,len:52,thick:5,col:'#dfe9f5',kick:0,snd:11,melee:108}
+  katana:{scope:1,name:'Katana',icon:'🗡️',dmg:250,rate:380,speed:0,spread:0,ammo:Infinity,len:52,thick:5,col:'#dfe9f5',kick:0,snd:11,melee:118}
 };
 var COLORS=['#e74c3c','#3498db','#2ecc71','#f1c40f','#9b59b6','#e67e22','#1abc9c','#ecf0f1'];
 /* ⭐ PODER ESPECIAL (V19): cada jogador escolhe um no menu.
@@ -1743,12 +1773,13 @@ function losClear(x1,y1,x2,y2){
 }
 var GRAV=1550,RUN=235; /* V21: personagem anda mais devagar (antes 305, rápido demais) */
 /* V25/V26: queda suave — no ar, sem jetpack, a gravidade
-   que puxa pra baixo é bem menor (600 em vez de 1550; na
-   V25 era 760 e ainda tava rápido) e a velocidade de
-   descida para em 380 (V25: 460). Ele demora mais pra
-   cair e desce devagar, mas cai de verdade: não flutua
-   nem fica parado no ar. */
-var FALL_GRAV=600,FALL_MAX=380;
+   que puxa pra baixo é bem menor que a normal e a descida
+   tem teto. V29: mais leve ainda (o Thiago sentiu o
+   bonequinho travadão voando e descendo pesado) —
+   gravidade da queda 460 (era 600) e teto da descida 315
+   (era 380). Ele desce devagar e leve, mas cai de verdade:
+   não flutua nem fica parado no ar. */
+var FALL_GRAV=460,FALL_MAX=315;
 /* Física refeita (V3) — o personagem não fica mais preso no chão:
    - passos pequenos (substeps), sem atravessar nem enterrar no chão;
    - colisão separada por eixo usando a posição anterior, então o
@@ -1789,8 +1820,11 @@ function physicsStep(p,input,dt){
   }
   var hw=16;
   var maxSpd=p.isZombie?RUN*.96:RUN;
-  if(input.jet&&!p.grounded)maxSpd=p.isZombie?205:Math.min(maxSpd,185); /* V21: voa mais devagar também; zumbi um pouquinho mais rápido pra alcançar */
-  var accel=p.grounded?3000:2000;
+  /* V29: voando responde mais rápido de lado (bonequinho
+     mais leve, sem travar) — zumbi um pouquinho mais rápido
+     ainda pra alcançar */
+  if(input.jet&&!p.grounded)maxSpd=p.isZombie?222:Math.min(maxSpd,205);
+  var accel=p.grounded?3000:2650;
   /* agachado ele fica parado onde está: não anda de lado
      enquanto segura pra baixo (V13) */
   var moveMx=p.crouch?0:input.mx;
@@ -1804,7 +1838,7 @@ function physicsStep(p,input,dt){
       p.vx=Math.sign(p.vx)*Math.max(maxSpd,Math.abs(p.vx)-2600*dt);
     }
   }else{
-    var fr=(p.crouch?5200:(p.grounded?2600:260))*dt;
+    var fr=(p.crouch?5200:(p.grounded?2600:440))*dt; /* V29: no ar freia/volta mais rápido, sem derrapar travado */
     if(Math.abs(p.vx)<=fr)p.vx=0;else p.vx-=Math.sign(p.vx)*fr;
   }
   p.jetting=false;
@@ -1820,9 +1854,12 @@ function physicsStep(p,input,dt){
     p.vy+=grav*mapGrav()*dt;
   }
   if(wantJet){
-    if(p.grounded&&!p._jetHeld)p.vy=Math.min(p.vy,-175); /* impulso de saída, suave */
-    p.vy-=2150*dt;
-    if(p.vy<-235)p.vy=-235; /* V21: subida do jetpack mais devagar e controlada */
+    if(p.grounded&&!p._jetHeld)p.vy=Math.min(p.vy,-205); /* impulso de saída leve (V29) */
+    /* V29: jetpack empurra mais forte — sobe leve e, se tava
+       descendo, segura a queda rapidinho em vez de despencar
+       pesado até o motor vencer */
+    p.vy-=(p.vy>140?3050:2380)*dt;
+    if(p.vy<-268)p.vy=-268; /* subida leve e controlada */
     if(fuelInfinite()||p.isZombie)p.fuel=100; /* lua e zumbi: o jetpack não acaba */
     /* nitro bem mais demorado pra acabar (V10): tanque cheio
        dura ~9 segundos de voo direto, pra voar bastante */
@@ -1841,8 +1878,8 @@ function physicsStep(p,input,dt){
   if(!dashing&&input.crouch&&!p.grounded)p.vy+=1500*dt; /* queda rápida / descer na lua */
   if(!dashing&&mapGrav()===0&&!wantJet&&!input.crouch&&!p.grounded)
     p.vy*=Math.pow(.4,dt); /* flutuando: a deriva para aos poucos */
-  /* V26: teto da descida suave (380). Só segurando pra
-     baixo ele desce rápido de propósito (até 900). */
+  /* V29: teto da descida suave (315, mais leve). Só
+     segurando pra baixo ele desce rápido (até 900). */
   var maxFall=(input.crouch&&!p.grounded)?900:FALL_MAX;
   p.vy=dashing?clamp(p.vy,-1020,1020):clamp(p.vy,-380,maxFall);
 
@@ -1990,14 +2027,51 @@ function gunTip(p){
   var w=WEAPONS[p.weapon];
   return {x:p.x+Math.cos(p.aim)*(w.len+8),y:p.y-6+Math.sin(p.aim)*(w.len+8)};
 }
+/* V29: raio de acerto de cada tiro — tiro grosso pega mais
+   fácil. A caixa do jogador cresce esse tanto pra cada lado
+   no teste de acerto, então encostou, contou. */
+var BULLET_R={rocket:14,cannon:15,gl:12,flame:19,laser:9,sniper:8,shotgun:8};
 function spawnBullet(owner,x,y,vx,vy,weaponKey,dmgMul){
   if(bullets.length>260)return; /* teto de balas na tela (V21) */
   if(!WEAPONS[weaponKey])weaponKey='pistol';
   var w=WEAPONS[weaponKey];
   bullets.push({x:x,y:y,sx:x,sy:y,vx:vx,vy:vy,owner:owner.id,ownerName:owner.name,
-    dmg:w.dmg*(dmgMul===2?2:1),weapon:weaponKey,life:w.life||1.15,
-    boom:w.boom||0,grav:w.grav||(weaponKey==='rocket'?130:0),
+    dmg:w.dmg*(dmgMul===2?2:1),weapon:weaponKey,life:w.life||2.2,
+    boom:w.boom||0,grav:w.grav||0,r:BULLET_R[weaponKey]||8,
     pierce:!!w.pierce,hitIds:{},born:Date.now()});
+}
+/* ---------- aviso de acerto (V29) ----------
+   O problema: jogando online, o dano era confirmado no
+   celular de quem apanhava. Com o atraso da rede, quando a
+   bala chegava lá o amigo já tinha saído do lugar — o tiro
+   parecia acertar na tela de quem atirou, mas não contava.
+   Agora vale o que quem atirou vê: acertou na tela dele, o
+   jogo manda um aviso pro celular do amigo e o dano conta.
+   Bala comum junta os acertos por 90ms e manda um aviso só
+   (metralhadora/lança-chamas acertam muitas vezes por
+   segundo); explosão avisa na hora. Quem recebe confere:
+   só aceita aviso de quem tá na sala, com dano dentro do
+   limite e sem enxurrada de avisos. */
+var claimQueue={},claimAcc=0;
+function sendClaim(victim,dmg,weaponName,x,y,boom){
+  if(!online||!victim)return;
+  if(boom){
+    sendEnv({t:'h',v:victim.id,d:Math.round(dmg),w:weaponName,
+      x:Math.round(x),y:Math.round(y),boom:1});
+    return;
+  }
+  var q=claimQueue[victim.id];
+  if(!q)q=claimQueue[victim.id]={d:0,w:weaponName,x:x,y:y};
+  q.d+=dmg;q.w=weaponName;q.x=x;q.y=y;
+}
+function flushClaims(){
+  if(!online){claimQueue={};return;}
+  for(var id in claimQueue){
+    var q=claimQueue[id];
+    sendEnv({t:'h',v:id,d:Math.round(q.d),w:q.w,
+      x:Math.round(q.x),y:Math.round(q.y)});
+  }
+  claimQueue={};
 }
 function tryFire(p){
   var now=Date.now();
@@ -2088,8 +2162,14 @@ function explode(x,y,radius,dmg,ownerId,ownerName,weaponName,lethal){
   sndBoom(clamp(.55-dCam/2600,.03,.55));
   if(dCam<700)cam.shake=Math.max(cam.shake,clamp(14-dCam/60,2,14));
   var targets=[me].concat(bots);
+  /* V29: explosão de outro jogador não me machuca por esta
+     simulação (com o atraso da rede ela explodia no lugar
+     errado) — o dano vem pelo aviso de acerto de quem
+     explodiu, calculado na tela dele. */
+  var ownerIsPeer=online&&peers.has(ownerId);
   targets.forEach(function(p){
     if(p.dead||mode==='menu'&&p.isMe)return;
+    if(p.isMe&&ownerIsPeer)return;
     if(p.id!==ownerId&&sameTeam(findPlayer(ownerId),p))return; /* explosao nao pega parceiro */
     var d=Math.sqrt(dist2(x,y,p.x,p.y));
     if(d<radius+18){
@@ -2105,6 +2185,21 @@ function explode(x,y,radius,dmg,ownerId,ownerName,weaponName,lethal){
       hurtEntity(p,amount,ownerId,ownerName,weaponName,x,y);
     }
   });
+  /* V29: minha explosão pegou jogador online? Avisa o
+     celular dele com o dano calculado aqui, na minha tela —
+     é assim que a bazuca/granada conta de verdade no amigo. */
+  if(online&&ownerId===me.id){
+    peers.forEach(function(p){
+      if(p.dead||sameTeam(me,p))return;
+      var d=Math.sqrt(dist2(x,y,p.x,p.y));
+      if(d<radius+18){
+        var f=1-d/(radius+18);
+        var amount=Math.round(dmg*(.35+.65*f));
+        if(lethal)amount=Math.max(amount,150); /* uma explosão só mata */
+        sendClaim(p,amount,weaponName,x,y,true);
+      }
+    });
+  }
 }
 function hurtEntity(p,amount,killerId,killerName,weaponName,fromX,fromY){
   if(p.dead||ended)return;
@@ -2167,15 +2262,38 @@ function hurtEntity(p,amount,killerId,killerName,weaponName,fromX,fromY){
   }
 }
 /* dano do tiro que acertou: a 12 é devastadora de perto
-   (dano cheio até 200px de voo, mata de um tiro) e vai
-   enfraquecendo de longe, até 20% do dano a 520px ou mais.
+   (dano cheio até 280px de voo, mata de um tiro) e vai
+   enfraquecendo de longe, até 25% do dano a 700px ou mais.
    As outras armas dão sempre o dano cheio — a sniper, com
    150, mata com um tiro só de qualquer distância. */
 function bulletDamage(b){
   if(b.weapon!=='shotgun')return b.dmg;
   var flown=Math.sqrt(dist2(b.x,b.y,b.sx,b.sy));
-  var f=flown<=200?1:(flown>=520?.2:1-.8*(flown-200)/320);
+  var f=flown<=280?1:(flown>=700?.25:1-.75*(flown-280)/420);
   return Math.max(1,Math.round(b.dmg*f));
+}
+/* V29: a bala acertou a caixa do jogador no CAMINHO entre
+   um ponto e outro? Testa o segmento inteiro, não só onde
+   a bala parou no quadro — assim ela nunca pula por cima
+   de ninguém entre um quadro e outro, nem de raspão.
+   Devolve onde no caminho pegou (0..1) ou -1 se não pegou. */
+function segHitsBox(x1,y1,x2,y2,cx,cy,hw,hh){
+  var dx=x2-x1,dy=y2-y1,tmin=0,tmax=1,ta,tb,tt;
+  if(Math.abs(dx)<1e-9){if(x1<cx-hw||x1>cx+hw)return -1;}
+  else{
+    ta=(cx-hw-x1)/dx;tb=(cx+hw-x1)/dx;
+    if(ta>tb){tt=ta;ta=tb;tb=tt;}
+    if(ta>tmin)tmin=ta;if(tb<tmax)tmax=tb;
+    if(tmin>tmax)return -1;
+  }
+  if(Math.abs(dy)<1e-9){if(y1<cy-hh||y1>cy+hh)return -1;}
+  else{
+    ta=(cy-hh-y1)/dy;tb=(cy+hh-y1)/dy;
+    if(ta>tb){tt=ta;ta=tb;tb=tt;}
+    if(ta>tmin)tmin=ta;if(tb<tmax)tmax=tb;
+    if(tmin>tmax)return -1;
+  }
+  return tmin;
 }
 function updateBullets(dt){
   /* lista de jogadores e donos calculados UMA vez por quadro,
@@ -2185,45 +2303,70 @@ function updateBullets(dt){
     var b=bullets[i];b.life-=dt;
     if(b.grav)b.vy+=b.grav*mapGrav()*dt;
     if(b.weapon==='flame'){b.vx*=Math.pow(.12,dt);b.vy=b.vy*Math.pow(.12,dt)-190*dt;}
-    if(b.weapon==='rocket'&&Math.random()<.8)smoke(b.x,b.y,1,'rgba(220,220,225,.45)');
+    if(b.weapon==='rocket'&&Math.random()<.55)smoke(b.x,b.y,1,'rgba(220,220,225,.45)');
     if(b.weapon==='sniper'&&Math.random()<.65)particles.push({x:b.x,y:b.y,vx:0,vy:0,life:.16,t:0,
       col:'rgba(255,240,200,.75)',size:2.4,grav:0});
     if(b.weapon==='cannon'&&Math.random()<.65)particles.push({x:b.x,y:b.y,vx:rand(-25,25),vy:rand(-25,25),
       life:.3,t:0,col:Math.random()<.5?'rgba(46,255,150,.8)':'rgba(255,210,63,.8)',size:rand(3,6),grav:0});
-    var steps=3,dead=false;
+    /* V29: passos curtinhos (no máximo ~10px cada) e acerto
+       testado no caminho todo de cada passo, com a caixa do
+       jogador maior e o raio grosso do tiro somado. Encostou
+       no amigo ou no zumbi, contou — sem pular por cima. */
+    var bDist=Math.sqrt(b.vx*b.vx+b.vy*b.vy)*dt;
+    var steps=Math.max(1,Math.min(12,Math.ceil(bDist/10))),dead=false;
+    var bOwner=ownerCache[b.owner];
+    if(bOwner===undefined){bOwner=findPlayer(b.owner);ownerCache[b.owner]=bOwner;}
     for(var s=0;s<steps&&!dead;s++){
+      var px=b.x,py=b.y;
       b.x+=b.vx*dt/steps;b.y+=b.vy*dt/steps;
-      if(pointInSolid(b.x,b.y,true)){
+      if(pointInSolid(b.x,b.y,true)||pointInSolid((px+b.x)/2,(py+b.y)/2,true)){
+        /* bateu em parede/chão/plataforma: explosivo só
+           explode aqui, no impacto — nunca no ar (V29) */
         if(b.boom)explode(b.x,b.y,b.boom,b.dmg,b.owner,b.ownerName,WEAPONS[b.weapon].name,(b.weapon==='rocket'||b.weapon==='cannon'));
         else if(b.weapon==='flame')smoke(b.x,b.y,1,'rgba(90,80,80,.5)');
         else burst(b.x,b.y,b.weapon==='laser'?'#6ee7ff':'#ffd9a0',5,170,.25,3);
         dead=true;break;
       }
-      var bOwner=ownerCache[b.owner];
-      if(bOwner===undefined){bOwner=findPlayer(b.owner);ownerCache[b.owner]=bOwner;}
       for(var j=0;j<ps.length;j++){
         var p=ps[j];
         if(p.dead||p.id===b.owner||b.hitIds[p.id])continue;
         if(bOwner&&sameTeam(bOwner,p))continue; /* tiro passa pelo parceiro */
         var hh=p.crouch?22:31;
-        if(Math.abs(b.x-p.x)<19&&b.y>p.y-hh-4&&b.y<p.y+hh+4){
+        var hitT=segHitsBox(px,py,b.x,b.y,p.x,p.y,21+b.r,hh+3+b.r);
+        if(hitT>=0){
           b.hitIds[p.id]=1;
+          var hx=px+(b.x-px)*hitT,hy=py+(b.y-py)*hitT;
           if(b.boom){
-            explode(b.x,b.y,b.boom,b.dmg,b.owner,b.ownerName,WEAPONS[b.weapon].name,(b.weapon==='rocket'||b.weapon==='cannon'));
+            /* bateu no jogador: explode nele (o aviso de
+               dano pro amigo sai de dentro do explode) */
+            explode(hx,hy,b.boom,b.dmg,b.owner,b.ownerName,WEAPONS[b.weapon].name,(b.weapon==='rocket'||b.weapon==='cannon'));
+          }else if(p.isMe&&online&&peers.has(b.owner)){
+            /* tiro de outro jogador em mim: aqui é só o
+               visual — o dano de verdade vem pelo aviso de
+               acerto dele, calculado na tela dele (V29) */
+            burst(hx,hy,'#ff5a5a',6,190,.35,4);
           }else if(p.isMe||p.isBot){
             var hitDmg=bulletDamage(b);
-            hurtEntity(p,hitDmg,b.owner,b.ownerName,WEAPONS[b.weapon].name,b.x-b.vx*.05,b.y-b.vy*.05);
+            hurtEntity(p,hitDmg,b.owner,b.ownerName,WEAPONS[b.weapon].name,hx-b.vx*.05,hy-b.vy*.05);
             if(b.owner===me.id&&p.isBot){hitmarkUntil=Date.now()+130;sndHit();
-              floater(p.x,p.y-52,'-'+hitDmg,(b.weapon==='sniper'||b.weapon==='shotgun'||b.weapon==='cannon')?'#ff8a5a':'#ffd23f');}
+              floater(p.x,p.y-52,'-'+hitDmg,(b.weapon==='sniper'||b.weapon==='shotgun')?'#ff8a5a':'#ffd23f');}
           }else{
-            /* jogador online: o dano é confirmado no celular dele */
-            burst(b.x,b.y,'#ff5a5a',6,190,.35,4);
-            if(b.owner===me.id){hitmarkUntil=Date.now()+130;sndHit();}
+            /* acertei jogador online: aviso pro celular dele
+               e o dano conta de verdade (V29) */
+            var peerDmg=bulletDamage(b);
+            burst(hx,hy,'#ff5a5a',6,190,.35,4);
+            if(b.owner===me.id){
+              hitmarkUntil=Date.now()+130;sndHit();
+              floater(p.x,p.y-52,'-'+peerDmg,(b.weapon==='sniper'||b.weapon==='shotgun')?'#ff8a5a':'#ffd23f');
+              sendClaim(p,peerDmg,WEAPONS[b.weapon].name,hx,hy,false);
+            }
           }
           if(!b.pierce){dead=true;break;}
         }
       }
     }
+    /* saiu do mapa sem bater em nada: some em silêncio, sem
+       explodir — o foguete da bazuca passa direto (V29) */
     if(dead||b.life<=0||b.x<0||b.x>WORLD.w||b.y<0||b.y>WORLD.h)bullets.splice(i,1);
   }
   for(var g=grenades.length-1;g>=0;g--){
@@ -2864,6 +3007,38 @@ function onEnv(env,token){
     var dCam=Math.sqrt(dist2(bx,by,cam.x,cam.y));
     sndShoot(w.snd,clamp(.2-dCam/5200,.015,.2));
     burst(bx,by,'#ffd23f',3,140,.12,3);
+  }else if(m.t==='h'){ /* aviso de acerto: ele me acertou na tela dele (V29) */
+    var shooter=peers.get(env.f);
+    if(!shooter||m.v!==me.id||me.dead)return;
+    if(sameTeam(shooter,me))return; /* parceiro não machuca */
+    var claimDmg=Math.round(netNum(m.d,0,0,340));
+    if(claimDmg<=0)return;
+    /* sem enxurrada: no máximo 40 avisos por segundo de cada um */
+    shooter._claimWin=(shooter._claimWin||[]).filter(function(t){return now-t<1000;});
+    if(shooter._claimWin.length>=40)return;
+    shooter._claimWin.push(now);
+    var claimW=String(m.w||'tiro').replace(/[<>&"'`]/g,'').slice(0,24)||'tiro';
+    var claimX=netNum(m.x,me.x,-200,4400),claimY=netNum(m.y,me.y,-200,2300);
+    if(m.boom){ /* explosão empurra também */
+      var cAng=Math.atan2(me.y-claimY,me.x-claimX);
+      var cDist=Math.sqrt(dist2(claimX,claimY,me.x,me.y));
+      var cF=clamp(1-cDist/170,.25,1);
+      var cKb=powerActive(me,'shield',now)?.22:1;
+      me.vx+=Math.cos(cAng)*430*cF*cKb;
+      me.vy+=(Math.sin(cAng)*430*cF-160*cF)*cKb;
+    }
+    hurtEntity(me,claimDmg,env.f,shooter.name,claimW,claimX,claimY);
+    /* a bala visual dele que me pegou some da tela, pra não
+       parecer que atravessou sem contar */
+    if(!m.boom){
+      var nearI=-1,nearD=200*200;
+      for(var bi=0;bi<bullets.length;bi++){
+        if(bullets[bi].owner!==env.f||bullets[bi].boom)continue;
+        var bd=dist2(bullets[bi].x,bullets[bi].y,me.x,me.y);
+        if(bd<nearD){nearD=bd;nearI=bi;}
+      }
+      if(nearI>=0)bullets.splice(nearI,1);
+    }
   }else if(m.t==='m'){ /* golpe de katana de outro jogador */
     var ko=peers.get(env.f);
     if(!ko)return;
@@ -5205,12 +5380,12 @@ function drawSoldier(p,now){
     var lc=p.weapon==='sniper'?'255,60,60':(p.weapon==='cannon'?'46,255,150':'110,231,255');
     lg2.addColorStop(0,'rgba('+lc+','+(p.isMe?.5:.3)+')');
     lg2.addColorStop(1,'rgba('+lc+',.05)');
-    ctx.strokeStyle=lg2;ctx.lineWidth=1.8;
+    ctx.strokeStyle=lg2;ctx.lineWidth=3.6; /* V29: mira mais grossa */
     ctx.beginPath();ctx.moveTo(tip0.x,tip0.y);ctx.lineTo(ex,ey);ctx.stroke();
     ctx.fillStyle='rgba('+lc+',.9)';
-    ctx.beginPath();ctx.arc(ex,ey,3,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(ex,ey,4.8,0,7);ctx.fill();
     ctx.fillStyle='rgba(255,255,255,.9)';
-    ctx.beginPath();ctx.arc(ex,ey,1.3,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(ex,ey,2.1,0,7);ctx.fill();
   }
   /* sombra no chão */
   ctx.fillStyle='rgba(0,0,0,.3)';
@@ -5464,57 +5639,57 @@ function render(now){
   /* balas, cada arma com seu visual */
   bullets.forEach(function(b){
     if(!onScreen(b.x-40,b.y-40,80,80))return;
+    /* V29: todos os tiros bem mais GROSSOS no visual */
     if(b.weapon==='cannon'){
       drawGlow('cannon',[[0,'rgba(255,255,255,.98)'],[.35,'rgba(140,255,190,.95)'],
-        [.7,'rgba(46,255,150,.55)'],[1,'rgba(46,255,150,0)']],b.x,b.y,17);
+        [.7,'rgba(46,255,150,.55)'],[1,'rgba(46,255,150,0)']],b.x,b.y,24);
       ctx.lineCap='round';
-      ctx.strokeStyle='rgba(46,255,150,.5)';ctx.lineWidth=9;
+      ctx.strokeStyle='rgba(46,255,150,.5)';ctx.lineWidth=14;
       ctx.beginPath();ctx.moveTo(b.x-b.vx*.05,b.y-b.vy*.05);ctx.lineTo(b.x,b.y);ctx.stroke();
-      ctx.strokeStyle='rgba(234,255,242,.95)';ctx.lineWidth=3.4;
+      ctx.strokeStyle='rgba(234,255,242,.95)';ctx.lineWidth=5.6;
       ctx.beginPath();ctx.moveTo(b.x-b.vx*.035,b.y-b.vy*.035);ctx.lineTo(b.x,b.y);ctx.stroke();
     }else if(b.weapon==='rocket'){
       ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));
-      ctx.fillStyle='#5e7a4a';roundRect(-13,-5,24,10,4);ctx.fill();
-      ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(-13,-5,24,3);
-      ctx.fillStyle='#e74c3c';ctx.beginPath();ctx.moveTo(11,-5);ctx.lineTo(19,0);ctx.lineTo(11,5);ctx.closePath();ctx.fill();
-      ctx.fillStyle='#ffb042';ctx.beginPath();ctx.moveTo(-13,-4);ctx.lineTo(-23-rand(0,9),0);ctx.lineTo(-13,4);ctx.closePath();ctx.fill();
-      ctx.fillStyle='#fff0bc';ctx.beginPath();ctx.moveTo(-13,-2);ctx.lineTo(-19-rand(0,5),0);ctx.lineTo(-13,2);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#5e7a4a';roundRect(-17,-7.5,32,15,5);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(-17,-7.5,32,4);
+      ctx.fillStyle='#e74c3c';ctx.beginPath();ctx.moveTo(15,-7.5);ctx.lineTo(26,0);ctx.lineTo(15,7.5);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#ffb042';ctx.beginPath();ctx.moveTo(-17,-6);ctx.lineTo(-31-rand(0,11),0);ctx.lineTo(-17,6);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#fff0bc';ctx.beginPath();ctx.moveTo(-17,-3);ctx.lineTo(-26-rand(0,6),0);ctx.lineTo(-17,3);ctx.closePath();ctx.fill();
       ctx.restore();
     }else if(b.weapon==='gl'){
       ctx.save();ctx.translate(b.x,b.y);ctx.rotate(now/90);
-      ctx.fillStyle='#4a3d24';ctx.beginPath();ctx.arc(0,0,7.6,0,7);ctx.fill();
-      ctx.fillStyle='#e8b64c';ctx.fillRect(-7.6,-1.8,15.2,3.6);
+      ctx.fillStyle='#4a3d24';ctx.beginPath();ctx.arc(0,0,10.5,0,7);ctx.fill();
+      ctx.fillStyle='#e8b64c';ctx.fillRect(-10.5,-2.6,21,5.2);
       ctx.restore();
-      ctx.strokeStyle='rgba(255,176,66,.5)';ctx.lineWidth=2.4;ctx.lineCap='round';
+      ctx.strokeStyle='rgba(255,176,66,.5)';ctx.lineWidth=4;ctx.lineCap='round';
       ctx.beginPath();ctx.moveTo(b.x-b.vx*.03,b.y-b.vy*.03);ctx.lineTo(b.x,b.y);ctx.stroke();
     }else if(b.weapon==='flame'){
       var age=clamp((now-b.born)/400,0,1);
-      var fr=7+age*21;
+      var fr=11+age*27;
       drawGlow('flame',[[0,'rgba(255,240,190,.95)'],[.45,'rgba(255,150,50,.85)'],
         [1,'rgba(220,60,25,0)']],b.x,b.y,fr,1-age*.5);
     }else if(b.weapon==='laser'){
       var lx2=b.x-b.vx*.045,ly2=b.y-b.vy*.045;
       ctx.lineCap='round';
-      ctx.strokeStyle='rgba(57,213,242,.45)';ctx.lineWidth=8;
+      ctx.strokeStyle='rgba(57,213,242,.45)';ctx.lineWidth=14;
       ctx.beginPath();ctx.moveTo(lx2,ly2);ctx.lineTo(b.x,b.y);ctx.stroke();
-      ctx.strokeStyle='rgba(140,240,255,.95)';ctx.lineWidth=3.6;
+      ctx.strokeStyle='rgba(140,240,255,.95)';ctx.lineWidth=6.4;
       ctx.beginPath();ctx.moveTo(lx2,ly2);ctx.lineTo(b.x,b.y);ctx.stroke();
-      ctx.strokeStyle='#ffffff';ctx.lineWidth=1.6;
+      ctx.strokeStyle='#ffffff';ctx.lineWidth=2.8;
       ctx.beginPath();ctx.moveTo(lx2,ly2);ctx.lineTo(b.x,b.y);ctx.stroke();
-      ctx.fillStyle='#eaffff';ctx.beginPath();ctx.arc(b.x,b.y,3.2,0,7);ctx.fill();
+      ctx.fillStyle='#eaffff';ctx.beginPath();ctx.arc(b.x,b.y,5.2,0,7);ctx.fill();
     }else{
-      var trail=b.weapon==='sniper'?.034:(b.weapon==='minigun'?.016:.022);
+      var trail=b.weapon==='sniper'?.034:(b.weapon==='minigun'?.02:.028);
       var tx=b.x-b.vx*trail,ty=b.y-b.vy*trail;
       ctx.lineCap='round';
-      if(b.weapon==='sniper'){
-        ctx.strokeStyle='rgba(255,190,90,.4)';ctx.lineWidth=7;
-        ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(b.x,b.y);ctx.stroke();
-      }
-      ctx.strokeStyle=b.weapon==='sniper'?'rgba(255,246,210,.98)':'rgba(255,210,63,.92)';
-      ctx.lineWidth=b.weapon==='sniper'?3.6:(b.weapon==='shotgun'?2.2:2.6);
+      ctx.strokeStyle=b.weapon==='sniper'?'rgba(255,190,90,.42)':'rgba(255,176,66,.34)';
+      ctx.lineWidth=b.weapon==='sniper'?12:9.5;
+      ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(b.x,b.y);ctx.stroke();
+      ctx.strokeStyle=b.weapon==='sniper'?'rgba(255,246,210,.98)':'rgba(255,210,63,.95)';
+      ctx.lineWidth=b.weapon==='sniper'?6.2:(b.weapon==='shotgun'?4.8:5.2);
       ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(b.x,b.y);ctx.stroke();
       ctx.fillStyle='#fff7d6';ctx.beginPath();
-      ctx.arc(b.x,b.y,b.weapon==='sniper'?3:2.2,0,7);ctx.fill();
+      ctx.arc(b.x,b.y,b.weapon==='sniper'?4.8:3.8,0,7);ctx.fill();
     }
   });
   /* partículas: fumaça, faíscas, clarão, onda de choque, cápsulas */
@@ -5568,9 +5743,10 @@ function render(now){
   /* mira (luneta quando tá de sniper) */
   if(mode==='game'&&!me.dead&&!ended){
     var scopeK=Math.sqrt(fovMul(scopeAnim));
-    /* tracinho branco pontilhado: mostra pra onde o tiro vai.
-       Todas as armas têm; o da sniper vai só até a metade.
-       Para na primeira parede/plataforma do caminho. */
+    /* listrinha azul pontilhada da mira: mostra pra onde o
+       tiro vai. Todas as armas têm; a da sniper vai só até a
+       metade. Para na primeira parede/plataforma do caminho.
+       V29: bem mais grossa, pra enxergar direito. */
     var tipA=gunTip(me);
     var lineLen=(me.weapon==='sniper'?215:(me.weapon==='katana'?104:430))*fovMul(scopeAnim);
     var lx=tipA.x+Math.cos(me.aim)*16,ly=tipA.y+Math.sin(me.aim)*16;
@@ -5582,16 +5758,16 @@ function render(now){
       }
     }
     ctx.lineCap='round';
-    ctx.setLineDash([11*scopeK,10*scopeK]);
-    ctx.strokeStyle='rgba(10,15,26,.4)';ctx.lineWidth=4.4*scopeK;
+    ctx.setLineDash([13*scopeK,10*scopeK]);
+    ctx.strokeStyle='rgba(10,15,26,.45)';ctx.lineWidth=8*scopeK;
     ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(ex,ey);ctx.stroke();
-    ctx.strokeStyle=me.ammo===0?'rgba(255,90,90,.5)':'rgba(255,255,255,.88)';ctx.lineWidth=2.4*scopeK; /* V26: vazia, tracinho vermelho */
+    ctx.strokeStyle=me.ammo===0?'rgba(255,90,90,.55)':'rgba(110,205,255,.95)';ctx.lineWidth=4.8*scopeK; /* V29: listrinha azul grossa; vazia, vermelha */
     ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(ex,ey);ctx.stroke();
     ctx.setLineDash([]);
     var aimD=(me.weapon==='sniper'?132:96)*scopeK;
     var ax=me.x+Math.cos(me.aim)*aimD,ay=me.y-6+Math.sin(me.aim)*aimD;
-    var ac=me.ammo===0?'rgba(255,90,90,.9)':(me.weapon==='laser'?'rgba(140,240,255,.95)':'rgba(255,255,255,.88)');
-    ctx.strokeStyle=ac;ctx.lineWidth=2.2*scopeK;
+    var ac=me.ammo===0?'rgba(255,90,90,.9)':'rgba(140,220,255,.95)';
+    ctx.strokeStyle=ac;ctx.lineWidth=3.6*scopeK;
     ctx.beginPath();ctx.arc(ax,ay,(me.weapon==='sniper'?14:9)*scopeK,0,7);ctx.stroke();
     ctx.beginPath();
     var r1=(me.weapon==='sniper'?22:15)*scopeK,r2=(me.weapon==='sniper'?7:5)*scopeK;
@@ -5605,7 +5781,7 @@ function render(now){
         ctx.beginPath();ctx.arc(ax,ay+off,1.5,0,7);ctx.fill();
       });
     }
-    ctx.fillStyle='#ff5a5a';ctx.beginPath();ctx.arc(ax,ay,2.1,0,7);ctx.fill();
+    ctx.fillStyle='#ff5a5a';ctx.beginPath();ctx.arc(ax,ay,3.2,0,7);ctx.fill();
     if(now<hitmarkUntil){
       ctx.strokeStyle='#ffd23f';ctx.lineWidth=3;
       [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(d){
@@ -5725,9 +5901,9 @@ function frame(nowMs){
         addFeed(null,p.name+' saiu da sala');
         peers.delete(id);return;
       }
-      var k=Math.min(1,dt*13);
-      p.x=lerp(p.x,p.tx+p.vx*.045,k);
-      p.y=lerp(p.y,p.ty+p.vy*.045,k);
+      var k=Math.min(1,dt*14);
+      p.x=lerp(p.x,p.tx+p.vx*.06,k);
+      p.y=lerp(p.y,p.ty+p.vy*.06,k);
       if(p.grounded!==undefined)p.grounded=Math.abs(p.vy)<60;
       if(Math.abs(p.vx)>40)p.walk+=Math.abs(p.vx)*dt*.045;
       if(now<p.dashUntil&&p.power==='dash')
@@ -5756,7 +5932,10 @@ function frame(nowMs){
     /* estado pra rede */
     if(online){
       stateAcc+=dt;
-      if(stateAcc>=.082){stateAcc=0;sendStateNow();}
+      if(stateAcc>=.065){stateAcc=0;sendStateNow();}
+      /* avisos de acerto juntados vão de 90 em 90ms (V29) */
+      claimAcc+=dt;
+      if(claimAcc>=.09){claimAcc=0;flushClaims();}
     }
     /* câmera segue */
     var s=viewScale(),vw=VW/s,vh=VH/s;
